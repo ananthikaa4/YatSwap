@@ -1,0 +1,57 @@
+/* Same white top bar as the logged-in Navbar */
+.public-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--navbar-h);
+  background: var(--c-surface);
+  color: var(--c-navy);
+  box-shadow: 0 2px 10px rgba(10, 41, 71, 0.12);
+}
+
+.public-header-inner {
+  height: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.public-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--c-navy);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.public-brand:hover {
+  color: var(--c-navy);
+}
+
+.public-brand strong {
+  color: var(--c-brown);
+}
+
+.public-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.public-link {
+  color: var(--c-navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.public-link:hover {
+  color: var(--c-brown);
+  text-decoration: underline;
+}

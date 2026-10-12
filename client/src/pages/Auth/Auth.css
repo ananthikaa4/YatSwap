@@ -1,0 +1,323 @@
+/* ==========================================================================
+   YatSwap Authentication - Single centred column layout
+   ========================================================================== */
+
+.auth-page {
+  position: relative;
+  min-height: calc(100 * var(--vh));
+  min-height: calc(100 * var(--dvh));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-color: transparent;
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+/* Railway coach backdrop: nicely visible with warm beige depth */
+.auth-backdrop {
+  --backdrop-photo: 0.94;
+  --backdrop-veil: 0.12;
+}
+
+.auth-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/railway-coach.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 45%;
+  opacity: var(--backdrop-photo);
+  filter: contrast(1.05) saturate(1.12);
+}
+
+/* Warm beige transparency veil over the background image */
+.auth-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(240, 230, 215, 0.18) 0%,
+      rgba(235, 222, 204, 0.38) 50%,
+      rgba(16, 45, 74, 0.44) 100%
+    );
+}
+
+@media (max-width: 767px) {
+  .auth-backdrop {
+    --backdrop-photo: 0.88;
+    --backdrop-veil: 0.14;
+  }
+}
+
+.auth-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 4px 16px rgba(16, 45, 74, 0.08);
+}
+
+.auth-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--c-navy);
+}
+
+.auth-brand-mark {
+  flex-shrink: 0;
+}
+
+.auth-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+}
+
+.auth-tagline {
+  font-size: 0.875rem;
+  color: var(--c-text-secondary);
+  margin: 0;
+}
+
+.auth-main {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 40px -10px rgba(16, 45, 74, 0.2), 0 1px 3px rgba(16, 45, 74, 0.06);
+  padding: 32px 28px;
+}
+
+.auth-card--wide {
+  max-width: 440px;
+}
+
+.auth-card-header {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.auth-card-title {
+  font-size: 1.6rem;
+  font-weight: 400;
+  /* Instrument Serif ships one weight - never fake a bold */
+  color: var(--c-navy);
+  margin: 0 0 6px;
+}
+
+.auth-card-subtitle {
+  font-size: 0.875rem;
+  color: var(--c-text-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Method selector tabs */
+.auth-tabs {
+  display: flex;
+  width: 100%;
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 3px;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-xs);
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.auth-tab.is-active {
+  background: var(--c-surface);
+  color: var(--c-navy);
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-tab:focus-visible {
+  outline: 2px solid var(--c-navy);
+  outline-offset: 1px;
+}
+
+/* Banner */
+.auth-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+}
+
+.auth-status-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.auth-status-info {
+  background: var(--c-primary-100);
+  border: 1px solid var(--c-border);
+  color: var(--c-navy);
+}
+
+.auth-status-success {
+  background: var(--c-success-100);
+  border: 1px solid var(--c-success);
+  color: var(--c-success);
+}
+
+.auth-status-warning {
+  background: var(--c-warning-100);
+  border: 1px solid var(--c-warning);
+  color: var(--c-warning);
+}
+
+.auth-status-title {
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.auth-status-desc {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Links & Actions */
+.auth-link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--c-navy);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.auth-link-button:hover {
+  color: var(--c-accent-600);
+}
+
+.auth-otp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.8125rem;
+}
+
+.auth-action-divider {
+  color: var(--c-text-muted);
+}
+
+.auth-card-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.auth-card-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-border-soft);
+  text-align: center;
+}
+
+.auth-switch-text {
+  font-size: 0.875rem;
+  color: var(--c-text-secondary);
+  margin: 0;
+}
+
+.auth-switch-link {
+  color: var(--c-navy);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.auth-switch-link:hover {
+  color: var(--c-accent-600);
+}
+
+.auth-foot {
+  text-align: center;
+  margin-top: 28px;
+  max-width: 420px;
+  font-size: 0.78125rem;
+  color: var(--c-navy);
+  line-height: 1.45;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 4px 16px rgba(16, 45, 74, 0.06);
+}
+
+.auth-foot p {
+  margin: 0;
+  color: var(--c-text-secondary);
+}
+
+.auth-foot a {
+  color: var(--c-navy);
+  font-weight: 700;
+  text-decoration: underline;
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.field-suffix-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  color: var(--c-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.field-suffix-btn:hover {
+  color: var(--c-text);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px 20px;
+  }
+}

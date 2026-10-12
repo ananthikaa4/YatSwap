@@ -1,0 +1,24 @@
+{
+  "name": "yatswap-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YatSwap React client (Vite + React 18 + React Router v6 + axios + plain CSS)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test src/lib/coachLayouts/coachLayouts.test.js src/lib/coachLayouts/marks.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.117.2",
+    "axios": "1.7.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.3",
+    "vite": "5.4.10"
+  }
+}

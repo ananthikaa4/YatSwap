@@ -1,0 +1,32 @@
+.error-message {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid rgba(179, 57, 47, 0.35);
+  background: var(--c-danger-100);
+}
+.error-icon {
+  flex: 0 0 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-danger);
+  color: #fff;
+  font-weight: 800;
+}
+.error-body {
+  min-width: 0;
+}
+.error-title {
+  font-weight: 700;
+  margin: 0 0 var(--space-1);
+}
+.error-text {
+  margin: 0 0 var(--space-2);
+  color: var(--c-text);
+  overflow-wrap: anywhere;
+}

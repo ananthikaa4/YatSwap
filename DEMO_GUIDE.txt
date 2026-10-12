@@ -1,0 +1,455 @@
+================================================================================
+ YATSWAP - DEMO & TEST GUIDE
+ Everything you need to run, demo and test the project.
+ The application UI shows none of this: no test accounts, demo PNRs or
+ setup hints. It all lives here instead.
+================================================================================
+
+  >> Presenting with just TWO of your own accounts instead of the 10 seeded
+     ones? See DEMO_2_ACCOUNTS.txt for a rehearsed, minute-by-minute script.
+
+CONTENTS
+  1. Quick start
+  2. URLs
+  3. Demo accounts (logins)
+  4. Demo PNR numbers
+  5. Demo scenarios, step by step (manual test cases)
+  6. Feature checklist - what to show for each rubric item
+  7. Automated tests
+  8. Integration check
+  9. API testing: Swagger, Postman, dev tokens
+ 10. Validation & error cases to demonstrate
+ 11. Configuration reference
+ 12. Resetting / troubleshooting
+ 13. Before deploying or sharing
+
+
+--------------------------------------------------------------------------------
+1. QUICK START
+--------------------------------------------------------------------------------
+  Prerequisites: Node 18+ (developed on Node 24), MongoDB running locally
+  (or an Atlas URI in server/.env).
+
+  From the project root (d:\YatSwap):
+
+    npm run install:all        install root + server + client packages (once)
+    npm run seed               load demo data  (WIPES all YatSwap collections)
+    npm run dev                start API (:5000) and React app (:5173) together
+
+  Or separately:
+    cd server  ->  npm run dev
+    cd client  ->  npm run dev
+
+  Run "npm run seed" again before every demo, so the scenarios below start
+  fresh. Journey dates are always "2 / 3 / 5 days from today", so the data
+  never goes stale.
+
+
+--------------------------------------------------------------------------------
+2. URLS
+--------------------------------------------------------------------------------
+  Landing page (HTML/CSS/JS) ........ http://localhost:5000
+  React app ......................... http://localhost:5173
+  Project overview (public) ......... http://localhost:5173/project
+  Privacy & safety (public) ......... http://localhost:5173/about
+  Swagger API docs .................. http://localhost:5000/api/docs
+  OpenAPI JSON ...................... http://localhost:5000/api/docs.json
+  Health / integration status ....... http://localhost:5000/api/health
+    (should show mongo=connected, supabaseAuth=configured, groq=configured)
+
+
+--------------------------------------------------------------------------------
+3. DEMO ACCOUNTS
+--------------------------------------------------------------------------------
+  Password for EVERY account:  YatSwap@2026
+  (Real Supabase accounts, created by "npm run seed". The seed resets the
+   password back to YatSwap@2026 if it was changed.)
+
+  All 10 travel on train 12627 Karnataka Express, SBC -> NDLS, Sleeper (SL),
+  2 days from today.
+
+  EMAIL                    NAME            PROFILE                    BERTH          WANTS
+  -----------------------  --------------  -------------------------  -------------  ----------------------
+  ananya@yatswap.demo      Ananya Sharma   female, Hindi, PREGNANT    S4/22 UB       LB or SL, same coach
+  rajesh@yatswap.demo      Rajesh Iyer     male, Tamil                S4/20 LB       UB, same coach
+  meena@yatswap.demo       Meena Kumari    female, Hindi, SENIOR      S5/30 UB       LB, same coach
+  suresh@yatswap.demo      Suresh Patil    male, Marathi              S5/28 LB       MB, same coach
+  fatima@yatswap.demo      Fatima Khan     female, English            S5/29 MB       UB, same coach
+  lakshmi@yatswap.demo     Lakshmi Nair    female, Malayalam          3 tickets:     (no request - uses Regroup)
+                                                                      S6/12 LB (self)
+                                                                      S9/45 MB (Ravi)
+                                                                      S3/7  SL (Anu)
+  debjani@yatswap.demo     Debjani Bose    female, Bengali,           S6/14 UB       LB, same coach, WOMEN ONLY
+                                           women safety mode ON
+  priya@yatswap.demo       Priya Desai     female, Gujarati,          S6/9  LB       UB, same coach, WOMEN ONLY
+                                           women safety mode ON
+  arjun@yatswap.demo       Arjun Reddy     male, Telugu               S6/13 MB       any berth in coach S9
+  harpreet@yatswap.demo    Harpreet Singh  male, Punjabi              S6/15 SL       any berth in coach S3
+
+  Second train (multi-journey demo), 12951 Mumbai Rajdhani, 3A, +5 days:
+    Ananya also has B2/14 UB, Rajesh also has B2/12 LB (no requests).
+
+  Starting trust scores (badge: <60 New, 60-84 Trusted, >=85 Super):
+    Ananya 62, Rajesh 78, Meena 55, Suresh 88, Fatima 70, Lakshmi 66,
+    Debjani 74, Priya 81, Arjun 58, Harpreet 92
+
+  You can also register a brand-new account from /register (any email).
+  Needs "Confirm email" turned OFF in Supabase -> Authentication -> Providers
+  -> Email, otherwise the account waits for a confirmation mail.
+
+
+--------------------------------------------------------------------------------
+4. DEMO PNR NUMBERS
+--------------------------------------------------------------------------------
+  The mock PNR provider returns these fixed tickets. Use them on the landing
+  page "PNR quick check" or in the app under Journeys -> Add journey.
+
+  PNR          TRAIN                          CLASS  COACH/BERTH  STATUS  PASSENGER       OWNER
+  -----------  -----------------------------  -----  -----------  ------  --------------  ---------
+  1000000001   12627 Karnataka Exp (+2d)      SL     S4/22 UB     CNF     ANANYA SHARMA   ananya
+  1000000002   12627 Karnataka Exp            SL     S4/20 LB     CNF     RAJESH IYER     rajesh
+  1000000003   12627 Karnataka Exp            SL     S5/30 UB     CNF     MEENA KUMARI    meena
+  1000000004   12627 Karnataka Exp            SL     S5/28 LB     CNF     SURESH PATIL    suresh
+  1000000005   12627 Karnataka Exp            SL     S5/29 MB     CNF     FATIMA KHAN     fatima
+  1000000006   12627 Karnataka Exp            SL     S6/12 LB     CNF     LAKSHMI NAIR    lakshmi
+  1000000007   12627 Karnataka Exp            SL     S9/45 MB     CNF     RAVI NAIR       lakshmi
+  1000000008   12627 Karnataka Exp            SL     S3/7  SL     CNF     ANU NAIR        lakshmi
+  1000000009   12627 Karnataka Exp            SL     S6/14 UB     CNF     DEBJANI BOSE    debjani
+  1000000010   12627 Karnataka Exp            SL     S6/9  LB     CNF     PRIYA DESAI     priya
+  1000000011   12627 Karnataka Exp            SL     S6/13 MB     CNF     ARJUN REDDY     arjun
+  1000000012   12627 Karnataka Exp            SL     S6/15 SL     CNF     HARPREET SINGH  harpreet
+  1000000013   12951 Mumbai Rajdhani (+5d)    3A     B2/14 UB     CNF     ANANYA SHARMA   ananya
+  1000000014   12951 Mumbai Rajdhani          3A     B2/12 LB     CNF     RAJESH IYER     rajesh
+  1000000015   12623 Chennai Mail (+3d)       3A     B1/5  MB     RAC     VIKRAM JOSHI    (nobody)
+  1000000016   12623 Chennai Mail             3A     B1/6  UB     WL      VIKRAM JOSHI    (nobody)
+
+  - 1000000015 (RAC) and 1000000016 (WL) are NOT eligible for swaps. Use them
+    to show the eligibility check.
+  - Seeded PNRs are already registered, so adding one again returns
+    "This seat is already registered to another YatSwap account" (409).
+  - ANY OTHER 10-digit number (e.g. 4829103746, 5551234567) generates a
+    consistent, realistic ticket. Use these to add new journeys live.
+  - Only a SHA-256 hash and the last 4 digits of a PNR are stored.
+
+
+--------------------------------------------------------------------------------
+5. DEMO SCENARIOS - STEP BY STEP (manual test cases)
+--------------------------------------------------------------------------------
+  Tip: use two browsers (or a normal + a private window) so two passengers
+  can be logged in at the same time.
+
+  TC-01  Landing page
+    1. Open http://localhost:5000
+    2. Resize the window or use the phone view: the nav collapses to a hamburger.
+    3. Click EN / हि / த: all text switches language.
+    4. Open an FAQ item (accordion); scroll down and use "back to top".
+    5. PNR check: type "12345" -> inline error "must be exactly 10 digits".
+    6. PNR check: 1000000001 -> spinner -> train, class, CNF, "Eligible".
+    7. PNR check: 1000000015 -> RAC, "Not eligible".
+    8. Contact form: submit empty -> inline errors; fill it in -> success message.
+    Expected: no alert() popups; all errors appear next to the fields.
+
+  TC-02  Sign in / sign out / protected routes
+    1. Open http://localhost:5173/dashboard while signed out -> redirected to /login.
+    2. Wrong password -> "Sign-in failed" message.
+    3. ananya@yatswap.demo / YatSwap@2026 -> lands on the page you asked for.
+    4. Sign out from the navbar -> back to /login.
+    5. Email code tab: enter an email -> Supabase emails a code/link
+       (needs the Supabase mailer; limited emails per hour).
+
+  TC-03  DIRECT SWAP + PRIORITY ASSIST + CHAT + CONFIRM + RATE   (main flow)
+    Window 1: ananya@yatswap.demo    Window 2: rajesh@yatswap.demo
+    1. Ananya: Requests -> "Find match" on her S4/22 UB request.
+       Expected: "Direct swap found!" -> match page. Chips "Proposed",
+       "Priority assist" (she is pregnant and gets the lower berth).
+       Swap ring: Ananya gives S4/22 UB, takes S4/20 LB.
+    2. Ananya: "Accept swap" -> status still Proposed (1/2 accepted).
+    3. Rajesh: Matches -> open the match (marked "Needs you") -> Accept.
+       Expected: status "Accepted · meet on board"; each sees a 6-character code.
+    4. Chat (both sides refresh every 4 s):
+       - normal message -> appears for the other person with the masked name ("Ananya S.")
+       - "call me 9876543210" -> blocked: phone numbers are not allowed
+       - "I will pay 200 rupees on UPI" -> blocked: paid swaps not allowed
+       - Rajesh's language is Tamil, Ananya's is Hindi: a Tamil message shows
+         "Translate from Tamil" for Ananya -> Hindi translation (Groq).
+    5. Ananya types RAJESH's code; Rajesh types ANANYA's code.
+       Wrong code -> "That code does not match".
+       Expected after both: "Completed". Ananya's journey is now S4/20 LB;
+       a system message reminds both to inform the TTE.
+    6. Rajesh's profile: +1 swap, +10 points, +20 Good Samaritan points,
+       Good Samaritan count 1.
+    7. Both rate each other (stars + tags). Trust score updates at once
+       (Rajesh 78 -> 75 after the swap is recalculated, -> 85 "Super" after a 5-star rating).
+    8. Rating the same person again -> "already rated".
+
+  TC-04  3-PERSON CHAIN SWAP
+    1. Sign in as meena@yatswap.demo -> Requests -> "Find match".
+       Expected: "3-person chain swap found!".
+       Ring: Meena (S5/30 UB) takes Suresh's LB, Suresh takes Fatima's MB,
+       Fatima takes Meena's UB. No two of them wanted each other's berth.
+    2. All three must accept before it becomes Accepted.
+    3. Decline as any one (e.g. suresh) -> everyone's request reopens.
+       "Find match" again -> "No match yet": a declined group is never re-proposed.
+       (Run "npm run seed" to get the chain back.)
+
+  TC-05  WOMEN-ONLY MATCH
+    1. Sign in as debjani@yatswap.demo -> Requests -> "Find match".
+       Expected: direct swap with Priya, chip "Women only".
+    2. Dashboard shows the "Women safety mode is on" notice.
+    3. Profile: set gender to Male -> women safety mode switches off and
+       can't be re-enabled (only for women travellers).
+
+  TC-06  FAMILY REGROUP
+    1. Sign in as lakshmi@yatswap.demo -> Regroup -> "Nair Family".
+       Plan: gather in S6 with 2 swaps; both movers show "helper found".
+    2. "Regroup now" -> 2 swaps proposed:
+         S6/13 MB (Arjun) <-> S9/45 MB (Ravi)
+         S6/15 SL (Harpreet) <-> S3/7 SL (Anu)
+    3. Open a match from the table (match type "Family regroup swap").
+       Accept as Lakshmi and as Arjun (or Harpreet), confirm with codes.
+       Expected: that family member moves to S6; "swaps still needed" drops.
+
+  TC-07  YATRIBOT (Groq AI)
+    1. Sign in as ananya (language Hindi). The floating YatriBot button sits
+       in the bottom-right corner of every page: it greets you once with
+       "Hi, I'm YatriBot!", and clicking it opens the chat panel. The roomy
+       full-page version is still at /bot.
+    2. "What is the difference between RAC and WL?" -> answer in Hindi.
+    3. "I am 7 months pregnant and have an upper berth" -> answer plus a
+       "Suggested swap request" card (LB / SL) -> "Review & create request"
+       opens the request form pre-filled.
+    4. "Can I sell my ticket to someone?" -> polite refusal, points to IRCTC / 139.
+    5. Usage meter shows x of 30 messages today; the 31st message is refused.
+    Note: PNRs, emails, phone numbers and the user's name are removed before
+    anything is sent to Groq. Without GROQ_API_KEY a built-in rule-based
+    responder answers instead.
+
+  TC-08  JOURNEYS (CRUD + CoachMap)
+    1. Sign in as any user -> Journeys -> Add journey -> PNR 4829103746
+       -> pick the passenger -> Save.
+    2. The detail page shows the CoachMap: your berth is saffron, passengers
+       open to swapping are dashed blue. Click berths for details.
+    3. "Edit berth" -> change the berth number; the type updates automatically
+       (e.g. SL berth 23 = Side Lower, 24 = Side Upper).
+    4. Manual tab: berth 99 in SL -> "A SL coach has berths 1-72";
+       a past date -> refused.
+    5. PNR 1000000015 -> can be saved but shows "only CNF can be swapped".
+    6. Upload a ticket screenshot (JPG/PNG/WebP, max 2 MB) -> stored in Supabase.
+    7. Delete the journey -> confirmation dialog -> removed.
+
+  TC-09  SWAP REQUESTS (CRUD)
+    1. New request -> pick a journey -> choose berth types (chips).
+       Picking only your current type -> error.
+       The CoachMap preview outlines the berth types you want.
+    2. Creating a request runs the matching engine straight away.
+    3. Edit -> change wanted types; Cancel -> status Cancelled; Delete.
+    4. A request inside an ACCEPTED swap can't be edited (409).
+
+  TC-10  PROFILE & ACCOUNT
+    1. Upload a profile photo -> shown in the navbar (Supabase Storage).
+    2. Change name -> masked name updates ("Asha Verma" -> "Asha V.").
+    3. Change language -> YatriBot and translations use it.
+    4. Delete account -> type DELETE -> account and data removed; any pending
+       swap is declined and the co-passengers' requests reopen.
+
+  TC-11  REPORTS / SAFETY
+    1. On a match page -> "Report a problem" -> choose reason
+       -> "Also cancel this swap" -> sent; the match becomes Declined.
+    2. Reporting the same person again -> "already reported".
+    3. When 3 different passengers report the same person, the reports are
+       upheld automatically and that person loses 15 trust points per report.
+
+  TC-12  RESPONSIVE LAYOUT
+    1. Browser dev tools -> device toolbar -> 360 px, 768 px, 1280 px.
+       No horizontal scrolling, no clipped text, at any of them.
+    2. The theme is always light by design: the warm beige + navy palette is
+       the brand, so there is no dark variant to toggle.
+    3. Below 1100 px the app navbar becomes a hamburger menu; the dashboard
+       stats go 4-across -> 2x2, and the YatriBot panel fits the viewport.
+    4. Turn on "reduce motion" in the OS -> animations and transitions stop
+       (the 3D coach holds still, the chat bubbles stop animating).
+
+  TC-13  404 / ERROR STATES
+    1. http://localhost:5173/anything -> 404 page.
+    2. /journeys/<someone else's id> -> "Journey not found" (API returns 403).
+    3. Stop the API -> pages show "Cannot reach YatSwap right now" with Try again.
+
+
+--------------------------------------------------------------------------------
+6. FEATURE CHECKLIST (rubric -> what to show)
+--------------------------------------------------------------------------------
+  1 Problem definition .... /project page (problem, objectives, scope,
+                            feasibility, innovation), README section 1
+  2 HTML & CSS ............ landing page source + resize (TC-01, TC-12)
+  3 JavaScript & AJAX ..... landing validation, language switch, PNR fetch,
+                            contact fetch (TC-01); axios in React
+  4 React ................. routes in client/src/App.jsx, AuthContext,
+                            useApi, controlled forms (TC-02, TC-09)
+  5 Node / Express ........ /api/docs, error codes (section 10), middleware in
+                            server/src/app.js
+  6 MongoDB ............... models in server/src/models, "npm run seed",
+                            Compass shows pnrHash instead of the PNR
+  7 Integration ........... TC-03 end to end + TC-07 (Groq) + photo upload
+                            (Supabase Storage) + real sign-in (Supabase Auth)
+  8 Documentation ......... README.md, docs/viva-notes.md,
+                            docs/rubric-checklist.md, Swagger, Postman
+  Full file-by-file mapping: docs/rubric-checklist.md
+
+
+--------------------------------------------------------------------------------
+7. AUTOMATED TESTS  (none of these appear in the application)
+--------------------------------------------------------------------------------
+  Run:   cd server  ->  npm test             (all 82 tests, ~30 s)
+         cd server  ->  npm run test:unit    (unit tests only, no database)
+
+  Uses an in-memory MongoDB automatically (or MONGODB_TEST_URI if set), so
+  your demo data is never touched.
+
+  FILE                         TESTS  WHAT IT COVERS
+  ---------------------------  -----  ------------------------------------------
+  tests/matchEngine.test.js       21  edge rule (class, coach, same-user),
+                                      direct swap, women safety (pair + chain),
+                                      3-way and 4-way chains, >4 ignored,
+                                      allowChain, no duplicate rotations,
+                                      direct preferred over chain, priority
+                                      assist, one request per match, declined
+                                      group excluded, score rules, seeded scenario
+  tests/trust.test.js             11  starts at 50, +5/swap capped at 30,
+                                      ratings only after rated, no-show and
+                                      report penalties, clamp 0-100, badge tiers
+  tests/regroup.test.js            5  already together, fewest swaps, helper
+                                      tie-break, same-coach helper ignored,
+                                      "regroup" match type
+  tests/yatriBot.test.js          13  PII scrubbing (PNR/email/phone/name),
+                                      last-10 history + role filter, system
+                                      prompt has no personal data, suggestion
+                                      parsing + 4 real LLM tag variants,
+                                      women-only dropped for men, invalid
+                                      JSON ignored, offline refusals
+  tests/api.test.js               32  Supertest on the real app: health, PNR
+                                      preview, contact, 404, bad JSON, Swagger;
+                                      401 without token, profile upsert/update/
+                                      delete; journeys CRUD + 403/404/409/422;
+                                      requests CRUD; FULL FLOW register ->
+                                      journey -> request -> match -> accept ->
+                                      chat -> complete -> rate -> trust; chain +
+                                      decline; bot quota 429; retention purge
+                                                                   total: 82
+
+
+--------------------------------------------------------------------------------
+8. INTEGRATION CHECK
+--------------------------------------------------------------------------------
+  cd server  ->  npm run check:integrations
+  cd server  ->  npm run setup:supabase      (same + creates missing buckets)
+
+  Prints [PASS]/[FAIL] for: MongoDB, Supabase secret key, buckets "avatars" /
+  "tickets", publishable key, real password sign-in, server token check,
+  upload to own folder (allowed), upload to another user's folder (must be
+  blocked), Groq key, Groq model, English reply, Hindi reply.
+  Expected: 13/13 checks passed. It creates and deletes a temporary user.
+
+
+--------------------------------------------------------------------------------
+9. API TESTING
+--------------------------------------------------------------------------------
+  Swagger UI: http://localhost:5000/api/docs  (41 operations; "Authorize"
+  button accepts a bearer token).
+
+  Postman: import docs/postman/YatSwap.postman_collection.json
+    - 63 requests in 10 folders, in demo order, with test scripts.
+    - Run "npm run seed" first, then the Collection Runner (top to bottom).
+    - Rebuild with: node docs/postman/build-collection.js
+
+  Dev tokens (for Postman/Swagger/curl; NOT shown in the app):
+    Authorization: Bearer dev:<email>     e.g.  Bearer dev:ananya@yatswap.demo
+    Works only while DEV_AUTH_BYPASS=true in server/.env and never in
+    production. With Supabase on, the token acts as the seeded account
+    with that email.
+
+  Real token: sign in through the app, then copy the "access_token" from the
+  browser's Local Storage key starting with "sb-".
+
+
+--------------------------------------------------------------------------------
+10. VALIDATION & ERROR CASES TO DEMONSTRATE
+--------------------------------------------------------------------------------
+  Every error response: { success:false, message, errors:[{field,message}] }
+
+  CODE  HOW TO TRIGGER
+  ----  ---------------------------------------------------------------------
+  400   POST /api/contact with broken JSON body
+  401   GET /api/users/me without a token, or with a forged token
+  403   Open another user's journey / match, or rate a match you weren't in
+  404   GET /api/journeys/507f1f77bcf86cd799439011, or any unknown /api route
+  409   Add PNR 1000000001 again; second request on the same journey;
+        accept a match twice; rate the same person twice
+  422   PNR "12345"; berth 99 in SL; past journey date; request on RAC ticket;
+        wanted berth type WS on a sleeper; chat message with a phone number;
+        wrong on-board code; women-only for a male user
+  429   31st YatriBot message in a day (or >10 per minute)
+
+
+--------------------------------------------------------------------------------
+11. CONFIGURATION REFERENCE  (values live in the .env files - never share them)
+--------------------------------------------------------------------------------
+  server/.env
+    PORT=5000, CLIENT_ORIGIN=http://localhost:5173
+    MONGODB_URI            local or Atlas connection string
+    SUPABASE_URL           project URL
+    SUPABASE_SECRET_KEY    sb_secret_...  (server only - full admin access)
+    DEV_AUTH_BYPASS        true = accept dev:<email> tokens (local only)
+    GROQ_API_KEY           gsk_...
+    GROQ_MODEL             openai/gpt-oss-120b
+    BOT_DAILY_LIMIT        30
+    PNR_PROVIDER           mock  (or http + PNR_API_URL / PNR_API_KEY)
+    RETENTION_DAYS         2   (journeys deleted 2 days after travel)
+
+  client/.env  (public values only)
+    VITE_API_URL=/api
+    VITE_SUPABASE_URL                same project URL
+    VITE_SUPABASE_PUBLISHABLE_KEY    sb_publishable_...
+    VITE_AVATAR_BUCKET=avatars, VITE_TICKET_BUCKET=tickets
+    VITE_LANDING_URL=http://localhost:5000
+
+  Supabase dashboard settings used:
+    - Authentication -> URL Configuration: Site URL http://localhost:5173
+    - Authentication -> Providers -> Email: Confirm email OFF (for demos)
+    - Storage: buckets "avatars" and "tickets" + policies from
+      server/supabase/setup.sql
+
+
+--------------------------------------------------------------------------------
+12. RESETTING / TROUBLESHOOTING
+--------------------------------------------------------------------------------
+  Reset all demo data ........ cd server -> npm run seed
+  Purge old journeys now ..... cd server -> npm run purge
+  "Cannot reach YatSwap" ..... the API isn't running or MongoDB is down:
+                               start MongoDB, then "npm run dev"
+  Login fails for a demo user  run "npm run seed" (it resets the passwords)
+  Sign-up stuck .............. turn off "Confirm email" in Supabase
+  YatriBot gives short canned
+  answers .................... Groq unreachable or key missing; it falls back
+                               to built-in answers. Check with
+                               "npm run check:integrations"
+  Translate button fails ..... same cause as above (needs Groq)
+  Photo upload unavailable ... Supabase keys missing in client/.env, or
+                               setup.sql not run
+  Port already in use ........ stop the other node process, or change PORT
+
+  Screenshots of every page: docs/screenshots/ (re-capture with
+  "node docs/screenshots/capture.mjs").
+
+
+--------------------------------------------------------------------------------
+13. BEFORE DEPLOYING OR SHARING
+--------------------------------------------------------------------------------
+  - Set DEV_AUTH_BYPASS=false (the dev:<email> tokens let anyone act as any
+    seeded user).
+  - Change or delete the demo accounts: they all share the published
+    password YatSwap@2026.
+  - Never commit server/.env or client/.env (already in .gitignore).
+  - If the Supabase secret key was ever shared, rotate it in
+    Project Settings -> API Keys.
+  - Deployment steps: README.md section 9.
+================================================================================

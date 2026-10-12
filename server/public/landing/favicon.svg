@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="YatSwap logo">
+  <rect width="64" height="64" rx="14" fill="#0A2947"/>
+  <path d="M16 24h26l-7-7" fill="none" stroke="#F3E4C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M48 40H22l7 7" fill="none" stroke="#C9A27C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

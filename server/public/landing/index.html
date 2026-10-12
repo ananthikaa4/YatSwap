@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="YatSwap matches confirmed Indian Railways passengers on the same train who want to exchange berths - safely, with consent, and for free." />
+  <meta name="theme-color" content="#F3EDE3" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preload" href="fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin />
+  <title>YatSwap - Berth exchange for Indian Railways passengers</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://media.sketchfab.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#main" aria-label="YatSwap home">
+        <img src="favicon.svg" alt="" width="28" height="28" />
+        <span>YatSwap</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button"
+              aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#how" data-i18n="nav.how">How it works</a></li>
+          <li><a href="#pnr-check" data-i18n="nav.pnr">PNR check</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="lang-select">
+            <label class="visually-hidden" for="langSelect" data-i18n="lang.label">Language</label>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+            <select id="langSelect" name="lang">
+              <option value="en" lang="en">English</option>
+              <option value="hi" lang="hi">हिन्दी</option>
+              <option value="ta" lang="ta">தமிழ்</option>
+            </select>
+          </div>
+          <a class="btn btn-primary btn-sm" href="http://localhost:5173" data-app-link data-i18n="nav.openApp">Open App</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO (text over a full-bleed, draggable 3D coach) ===================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="hero-eyebrow" data-i18n="hero.eyebrow">Indian Railways berth exchange</p>
+          <h1 id="hero-title" data-i18n="hero.title">Swap berths, safely and with consent.</h1>
+          <p class="hero-sub" data-i18n="hero.sub">Find confirmed passengers on your train who want to swap. Always free.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="http://localhost:5173" data-app-link data-i18n="nav.openApp">Open App</a>
+            <a class="btn btn-outline" href="#pnr-check">
+              <span data-i18n="hero.ctaSecondary">Check PNR</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Background layer: the coach fills the whole hero and drifts on its own. -->
+      <div class="hero-stage">
+        <div class="stage" id="coach">
+          <img class="coach-poster"
+               src="https://media.sketchfab.com/models/8f30ebeee5d4467e8995fb016a7e18bb/thumbnails/ea2ebc4f17774c28b37ff760ddb49d9d/876d5126519341f6a9b1ac95cc7feafc.jpeg"
+               srcset="https://media.sketchfab.com/models/8f30ebeee5d4467e8995fb016a7e18bb/thumbnails/ea2ebc4f17774c28b37ff760ddb49d9d/0a01c18fccdd488ea08b5961c3774d23.jpeg 1024w, https://media.sketchfab.com/models/8f30ebeee5d4467e8995fb016a7e18bb/thumbnails/ea2ebc4f17774c28b37ff760ddb49d9d/876d5126519341f6a9b1ac95cc7feafc.jpeg 1920w"
+               sizes="100vw" width="1920" height="1080"
+               loading="eager" fetchpriority="high" decoding="async"
+               alt="Inside a 3AC coach: blue lower, middle and upper berths in a bay on the right, a side berth on the left, and the aisle leading to the vestibule door."
+               data-i18n-alt="coach.posterAlt" />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ===================== PNR QUICK CHECK ===================== -->
+    <section class="section" id="pnr-check" aria-labelledby="pnr-title">
+      <div class="container narrow">
+        <header class="section-head">
+          <h2 id="pnr-title" data-i18n="pnr.title">PNR quick check</h2>
+          <p data-i18n="pnr.short">See if your ticket can be swapped.</p>
+        </header>
+
+        <form class="pnr-form" id="pnrForm" novalidate>
+          <fieldset>
+            <legend class="visually-hidden">PNR lookup</legend>
+            <div class="field">
+              <label for="pnrInput" data-i18n="pnr.label">10-digit PNR number</label>
+              <div class="pnr-input-wrap">
+                <input id="pnrInput" name="pnr" type="text" inputmode="numeric" autocomplete="off"
+                       maxlength="10" placeholder="10-digit PNR"
+                       aria-describedby="pnrHint pnrError" aria-invalid="false" />
+                <button class="btn btn-primary" type="submit" id="pnrSubmit" data-i18n="pnr.button">Check</button>
+              </div>
+              <p class="field-hint" id="pnrHint" data-i18n="pnr.hint">Find it at the top of your e-ticket or in the IRCTC booking SMS.</p>
+              <p class="field-error" id="pnrError" role="alert" aria-live="polite"></p>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="pnr-result" id="pnrResult" role="region" aria-live="polite" aria-busy="false"></div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="section section-alt" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="how-title" data-i18n="how.title">How it works</h2>
+        </header>
+        <ol class="row-3">
+          <li>
+            <span class="row-num">01</span>
+            <h3 data-i18n="how.s1.title">Add your PNR</h3>
+            <p data-i18n="how.m1">Train, coach and berth fill in automatically.</p>
+          </li>
+          <li>
+            <span class="row-num">02</span>
+            <h3 data-i18n="how.s2.title">Say what you need</h3>
+            <p data-i18n="how.m2">Pick the berths you would accept.</p>
+          </li>
+          <li>
+            <span class="row-num">03</span>
+            <h3 data-i18n="how.m3t">Swap and tell the TTE</h3>
+            <p data-i18n="how.m3">Exchange on board, then rate each other.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== TRUST ===================== -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="features-title" data-i18n="feat.title">Built for trust</h2>
+        </header>
+        <ul class="row-3">
+          <li>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>
+            <h3 data-i18n="features.f3.title">Masked chat</h3>
+            <p data-i18n="feat.m1">Your number and full name stay private.</p>
+          </li>
+          <li>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3 data-i18n="features.f5.title">Women safety mode</h3>
+            <p data-i18n="feat.m2">Women can match only with women.</p>
+          </li>
+          <li>
+            <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 15h18M8 15v5M16 15v5"/></svg>
+            <h3 data-i18n="feat.t3">Priority assist</h3>
+            <p data-i18n="feat.m3">Lower berths go first to those who need them.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <header class="section-head">
+          <h2 id="faq-title" data-i18n="faq.title">Frequently asked questions</h2>
+        </header>
+
+        <div class="accordion" id="faqList">
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq1" id="faq1-btn">
+                <span data-i18n="faq.q1">Is swapping berths allowed?</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq1" role="region" aria-labelledby="faq1-btn" hidden>
+              <p data-i18n="faq.a1">Passengers commonly exchange berths on board with mutual consent and the TTE's knowledge. YatSwap only helps you find a willing passenger. Always inform the TTE after swapping.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq2" id="faq2-btn">
+                <span data-i18n="faq.q2">Can I sell or transfer my ticket here?</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq2" role="region" aria-labelledby="faq2-btn" hidden>
+              <p data-i18n="faq.a2">No. YatSwap never handles ticket transfers, resale or paid swaps. Each passenger keeps their own ticket; only the berth on board changes.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq3" id="faq3-btn">
+                <span data-i18n="faq.q3">Who can take part?</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq3" role="region" aria-labelledby="faq3-btn" hidden>
+              <p data-i18n="faq.a3">Only passengers with a confirmed (CNF) berth on the same train and date. RAC and waitlisted tickets are not eligible because they have no fixed berth to exchange.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq4" id="faq4-btn">
+                <span data-i18n="faq.q4">What data do you keep?</span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="faq4" role="region" aria-labelledby="faq4-btn" hidden>
+              <p data-i18n="faq.a4">We store a one-way hash of your PNR, not the PNR itself. Other passengers only see a masked name. Journey data is deleted after the trip.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container narrow">
+        <header class="section-head">
+          <h2 id="contact-title" data-i18n="contact.title">Get in touch</h2>
+          <p data-i18n="contact.short">Questions or feedback? Write to us.</p>
+        </header>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <fieldset>
+            <legend class="visually-hidden" data-i18n="contact.legend">Your message</legend>
+            <div class="field-row">
+              <div class="field">
+                <label for="cName" data-i18n="contact.name">Name</label>
+                <input id="cName" name="name" type="text" autocomplete="name" aria-describedby="cNameError" />
+                <p class="field-error" id="cNameError" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="cEmail" data-i18n="contact.email">Email</label>
+                <input id="cEmail" name="email" type="email" autocomplete="email" aria-describedby="cEmailError" />
+                <p class="field-error" id="cEmailError" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cMessage" data-i18n="contact.message">Message</label>
+              <textarea id="cMessage" name="message" rows="4" maxlength="1000" aria-describedby="cMessageHint cMessageError"></textarea>
+              <p class="field-hint" id="cMessageHint"><span id="cMessageCount">0</span>/1000</p>
+              <p class="field-error" id="cMessageError" aria-live="polite"></p>
+            </div>
+            <button class="btn btn-primary" type="submit" id="contactSubmit" data-i18n="contact.submit">Send message</button>
+            <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <p class="footer-brand">YatSwap</p>
+        <ul class="footer-links">
+          <li><a href="http://localhost:5173/project" data-app-link="/project" data-i18n="footer.projectLink">About the project</a></li>
+          <li><a href="http://localhost:5173/about" data-app-link="/about" data-i18n="footer.aboutLink">Privacy &amp; safety</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          <li><a href="#main" data-i18n="footer.top">Back to top</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> YatSwap &middot; <span data-i18n="footer.notIrctc">Not affiliated with IRCTC or Indian Railways.</span></p>
+        <p class="footer-credit">
+          <span data-i18n="coach.creditLabel">3D model:</span>
+          <a href="https://sketchfab.com/3d-models/compartment-train-indian-3ac-irctc-8f30ebeee5d4467e8995fb016a7e18bb" target="_blank" rel="noopener noreferrer">Compartment Train Indian 3AC IRCTC</a>
+          <span data-i18n="coach.creditBy">by</span>
+          <a href="https://sketchfab.com/bhuvanaesh" target="_blank" rel="noopener noreferrer">bhuvanaesh venkat</a>
+          <span data-i18n="coach.creditOn">on Sketchfab</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" hidden>
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

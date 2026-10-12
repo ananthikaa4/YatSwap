@@ -1,0 +1,35 @@
+.avatar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+}
+.profile-stats div {
+  background: var(--c-surface-2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+.profile-stats dt {
+  font-size: 0.75rem;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.profile-stats dd {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.danger-zone {
+  border-color: rgba(179, 57, 47, 0.4);
+}
+.danger-zone .card-title {
+  color: var(--c-danger);
+}

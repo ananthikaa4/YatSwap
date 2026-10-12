@@ -1,0 +1,456 @@
+================================================================================
+ YATSWAP - DEMO 2: THE TWO-ACCOUNT DEMO
+ A complete run-of-show for presenting YatSwap to your teacher using just
+ two accounts:  ana@gmail.com  and  aki@gmail.com
+ Every step below was rehearsed end to end through the real UI before this
+ file was written. See DEMO_GUIDE.txt for the full 10-account scenarios.
+================================================================================
+
+CONTENTS
+  0. Read this first - two blockers
+  1. Setup, 20 minutes before the demo
+  2. The two accounts - exact values to type
+  3. Run of show (~20 minutes) with what to say
+  4. Optional extras if you have more time
+  5. Traps - the things that will bite you
+  6. Resetting between a rehearsal and the real demo
+  7. If something breaks mid-demo
+
+
+--------------------------------------------------------------------------------
+0. READ THIS FIRST - TWO BLOCKERS
+--------------------------------------------------------------------------------
+
+  BLOCKER 1 - Supabase is currently asking for email confirmation.
+  ----------------------------------------------------------------
+  Right now, registering any new account shows:
+
+      "Confirm your email
+       We sent a confirmation link to ana@gmail.com.
+       Open it on this device to finish signing up."
+
+  and it does NOT sign you in. Since you cannot read mail sent to
+  ana@gmail.com, registration will dead-end and your demo stops before it
+  starts.
+
+  FIX (do this first, it takes 30 seconds):
+    1. Open your Supabase project dashboard.
+    2. Authentication -> Sign In / Providers -> Email
+       (older UI: Authentication -> Providers -> Email)
+    3. Turn OFF "Confirm email".
+    4. Save.
+
+  After that, "Create account" signs you straight in to the dashboard.
+  Verify it works BEFORE demo day - do not test this for the first time in
+  front of your teacher.
+
+
+  BLOCKER 2 - already fixed for you.
+  ----------------------------------
+  The "Create request" button was broken: the form sent the journey under the
+  key `journeyId` while the API expects `journey`, so every attempt failed
+  with the red banner "Could not save request" and "Select one of your
+  journeys" under an already-filled dropdown.
+
+  Fixed in client/src/pages/Requests/RequestForm.jsx. Nothing for you to do,
+  but if you ever see that error again, that is the line to look at.
+  (Automated tests never caught it because they post the correct key.)
+
+
+--------------------------------------------------------------------------------
+1. SETUP, 20 MINUTES BEFORE THE DEMO
+--------------------------------------------------------------------------------
+
+  1. Make sure MongoDB is running.
+
+  2. Fix Blocker 1 above (Supabase "Confirm email" = OFF).
+
+  3. From d:\YatSwap:
+
+       npm run seed        reset the demo data (also gives you the 10 backup
+                           accounts from DEMO_GUIDE.txt)
+       npm run dev         starts API on :5000 and the app on :5173
+
+     IMPORTANT: seed FIRST, register ana/aki AFTER. `npm run seed` wipes every
+     collection, so seeding later would erase ana's and aki's journeys.
+
+  4. Check http://localhost:5000/api/health shows:
+       mongo=connected, supabaseAuth=configured, groq=configured
+     If groq is not configured, YatriBot still answers but with short canned
+     replies, and chat translation will not work.
+
+  5. Open TWO browser windows, side by side:
+       Window A  = normal window      -> ana@gmail.com
+       Window B  = incognito/private  -> aki@gmail.com
+     They must be separate windows. Two tabs in the same window share one
+     login and you will keep logging each other out.
+
+  6. Register both accounts now (section 2), add both journeys, and create
+     both swap requests. STOP before clicking "Find match" - that is your
+     opening move in the demo.
+
+     Doing the setup live is a waste of your demo time and is where typos
+     happen. Walk in with both accounts ready and one click to go.
+
+  7. Zoom both windows to 100%. The app now renders at a tightened scale, so
+     100% is correct - no need to zoom out any more.
+
+
+--------------------------------------------------------------------------------
+2. THE TWO ACCOUNTS - EXACT VALUES TO TYPE
+--------------------------------------------------------------------------------
+
+  REGISTER (http://localhost:5173/register)
+
+  Field                          ana@gmail.com        aki@gmail.com
+  -----------------------------  -------------------  -------------------
+  Full name                      Ana Sharma           Aki Kumar
+  Email address                  ana@gmail.com        aki@gmail.com
+  Password                       YatSwap@2026         YatSwap@2026
+  Confirm password               YatSwap@2026         YatSwap@2026
+  Preferred language             Hindi                English
+  Gender                         Female               Male
+  Do you need a lower berth?     Pregnant             No / None
+  (tick the ground-rules box)    yes                  yes
+
+  Why these values matter:
+    - Gender Female + Pregnant is what produces the "Priority assist" chip
+      on the match. Without it the swap still works but you lose the single
+      most impressive detail in the demo.
+    - Different languages (Hindi / English) are what make the "Translate"
+      button in chat do something. Same language = no translation.
+
+
+  ADD A JOURNEY (Journeys -> Add journey -> "Enter manually" tab)
+
+  Use the MANUAL tab, not the PNR tab. The PNR tab invents a random train for
+  a random number, and the two accounts would land on different trains and
+  never match. Manual entry guarantees they meet.
+
+  Field                   ana@gmail.com          aki@gmail.com
+  ----------------------  ---------------------  ---------------------
+  Train number            12627                  12627
+  Train name              Karnataka Express      Karnataka Express
+  Journey date            4 days from today      the SAME date as ana
+  Class                   SL                     SL
+  Coach                   S7                     S7
+  Berth / seat number     3                      1
+  From station code       SBC                    SBC
+  To station code         NDLS                   NDLS
+  Booking status          CNF                    CNF
+
+  The form confirms the berth type as you type:
+    berth 3 -> "This is a Upper (UB)"
+    berth 1 -> "This is a Lower (LB)"
+
+  Why coach S7 and 4 days out:
+    The seeded demo passengers all travel in coaches S3, S4, S5, S6 and S9,
+    2 days from today. S7 on day+4 puts ana and aki alone in their own
+    matching pool, so the engine can only pair them with each other. Your
+    demo becomes 100% predictable.
+
+  Train number is NOT checked against a real timetable - any 5 digits work.
+  12627 just makes it look right.
+
+
+  CREATE THE SWAP REQUEST (Requests -> + New request)
+
+  Field                              ana@gmail.com   aki@gmail.com
+  ---------------------------------  --------------  --------------
+  Journey                            the S7 one      the S7 one
+  Berth types you would accept       LB              UB
+  Preferred coaches (optional)       leave empty     leave empty
+  Stay in the same coach             ticked          ticked
+  Women travellers only              leave UNticked   (greyed out)
+  Allow 3-person chain swaps         ticked          ticked
+  Reason (optional)                  anything        anything
+
+  Notes you can point out to your teacher:
+    - Ana's own berth type (UB) is shown greyed out with the hint "current" -
+      you cannot ask for the berth you already have.
+    - "Women travellers only" is disabled entirely for Aki because he is male.
+      That is the women-safety rule enforced in the UI, not just the server.
+    - Leave "Women travellers only" OFF for Ana. If you tick it, Aki can never
+      match her and "Find match" will find nothing.
+
+  STOP HERE. Do not click "Find match" until the demo.
+
+
+--------------------------------------------------------------------------------
+3. RUN OF SHOW (~20 MINUTES)
+--------------------------------------------------------------------------------
+
+  PART 1 - The problem and the landing page              (2 min)
+  --------------------------------------------------------------
+  Open http://localhost:5000
+
+    - Say: "On Indian Railways you often get an upper berth when you need a
+      lower one - a pregnant passenger, a senior citizen, a family split
+      across coaches. There is no official way to swap. YatSwap is a
+      consent-based berth exchange: berths only, never tickets, never money."
+    - Click EN / हि / த - the whole page switches language (plain JavaScript,
+      no framework).
+    - Narrow the window - the nav collapses to a hamburger.
+    - PNR quick check: type 12345 -> inline error "must be exactly 10 digits".
+      Then 1000000001 -> real ticket, CNF, "Eligible".
+      Then 1000000015 -> RAC, "Not eligible".
+    - Say: "Validation is inline, no alert() popups anywhere."
+
+  PART 2 - Sign in and protected routes                  (1 min)
+  --------------------------------------------------------------
+    - In a fresh tab go to http://localhost:5173/dashboard while signed out
+      -> you are redirected to /login. Protected routes work.
+    - Window A: sign in as ana@gmail.com.
+    - Say: "Real authentication through Supabase - this is not a fake login."
+    - Point at the dashboard: trust score 50 and badge "New", because Ana is
+      a brand-new user who has not swapped yet.
+
+  PART 3 - The journey and the coach map                 (3 min)
+  --------------------------------------------------------------
+    - Window A: Journeys -> open Ana's S7 journey.
+    - Say: "We never store the PNR itself, only a one-way SHA-256 hash and the
+      last 4 digits."
+    - Show the coach diagram: Ana's berth S7/3 is highlighted. Click a few
+      berths - it knows every berth's type from the real Sleeper layout
+      (bays of 8: lower, middle, upper, lower, middle, upper, side lower,
+      side upper).
+    - Window B: show Aki's S7/1 Lower in the same coach.
+
+  PART 4 - The swap request                              (2 min)
+  --------------------------------------------------------------
+    - Window A: Requests -> show Ana's open request: S7/3 UB -> LB,
+      chips "Same coach" and "Chain OK".
+    - Say: "Ana has an upper berth and will accept a lower. Aki has a lower
+      and wants an upper. Neither knows the other exists."
+    - Window B: show Aki's request: S7/1 LB -> UB.
+
+  PART 5 - THE MATCH  (your best moment)                 (2 min)
+  --------------------------------------------------------------
+    - Window A: Requests -> click "Find match".
+    - A toast says "Direct swap found!" and you land on the match page.
+    - The header shows three chips: "Proposed", "Priority assist", "Pregnant".
+    - Say: "Priority assist is on because Ana is a priority passenger and this
+      swap is the one that puts her on the lower berth. The engine ranks
+      priority matches first, before score."
+    - Scroll to the berth layout: it draws both berths in coach S7 with
+      curved arrows showing who moves where, and a numbered list of steps.
+    - Say: "The engine models this as a directed graph - an edge from A to B
+      means A wants B's berth - and then looks for cycles. A 2-cycle is a
+      direct swap, a 3-cycle is a three-person chain where nobody wanted
+      anybody's berth directly."
+
+  PART 6 - Consent, and the safety rules in chat         (4 min)
+  --------------------------------------------------------------
+    - Window A: click "Accept swap". Status stays "Proposed" - 1 of 2.
+    - Say: "Nothing happens until everyone agrees. This is consent-based."
+    - Window B: Matches -> the card is marked as needing Aki -> open it ->
+      "Accept swap".
+    - Both windows now show "Accepted - meet on board".
+    - In the chat (right side, refreshes every 4 seconds):
+        * Send a normal message from Window B. It appears in Window A as
+          "Aki K." - names are always masked, never full names.
+        * Type:  Call me on 9876543210
+          -> blocked: "For your safety, phone numbers and emails cannot be
+             shared in chat. Meet in the coach instead."
+        * Type:  I will pay you 200 rupees
+          -> blocked: "Paid swaps are not allowed on YatSwap. Messages about
+             payments are blocked."
+    - Say: "Those two rules are the whole ethic of the project, enforced
+      server-side so you cannot get around them from the browser."
+    - Because Ana is Hindi and Aki is English, Ana sees a "Translate" option
+      on Aki's message - that calls Groq and translates it into Hindi.
+
+  PART 7 - Confirming on board                           (3 min)
+  --------------------------------------------------------------
+    - Both windows show a large 6-character code, e.g. "WX98JB".
+    - Say: "On the train they read these codes to each other. You can only
+      complete a swap if you physically met - it cannot be faked remotely."
+    - Window A: type a wrong code like ZZZZZZ -> "That code does not match.
+      Ask the passenger whose berth you are taking."
+    - Window A: type AKI's code -> "Confirm swap".
+    - Window B: type ANA's code -> "Confirm swap".
+    - Status becomes "Completed", and the chat adds a system message
+      reminding both to inform the TTE.
+    - Window A: go to Journeys. Ana's journey now reads S7/1 LB instead of
+      S7/3 UB - the berth really moved on her ticket record.
+      (Verified: Ana S7/3 UB -> S7/1 LB, Aki S7/1 LB -> S7/3 UB.)
+
+  PART 8 - Trust score                                   (2 min)
+  --------------------------------------------------------------
+    - On the completed match, each rates the other: 5 stars + the "Polite"
+      tag -> "Submit rating".
+    - Window A: Profile. Ana's trust score has moved up from 50 and her
+      swaps/points have increased.
+    - Say: "Trust starts at 50, +5 per completed swap capped at 30, then the
+      average rating shifts it, and no-show tags or upheld reports subtract.
+      Badges are New under 60, Trusted 60-84, Super Yatri 85+."
+    - Try to rate the same person twice -> "already rated".
+
+  PART 9 - YatriBot (the AI integration)                 (2 min)
+  --------------------------------------------------------------
+    - Window A (Ana, language Hindi): click the floating button in the
+      bottom-right corner.
+    - Ask: "I am 7 months pregnant and have an upper berth"
+      -> it answers in Hindi and offers a "Suggested swap request" card that
+         pre-fills the request form.
+    - Ask: "Can I sell my ticket to someone?"
+      -> polite refusal pointing to IRCTC / helpline 139.
+    - Say: "Before anything is sent to the AI, PNRs, emails, phone numbers and
+      the user's own name are stripped out, and only the last 10 turns are
+      sent. There is a 30-messages-a-day cap per user."
+
+  PART 10 - Behind the scenes                            (3 min)
+  --------------------------------------------------------------
+    - http://localhost:5000/api/docs - Swagger, 41 documented endpoints.
+      Expand one and show the request/response shapes.
+    - MongoDB Compass (if installed): open the journeys collection and show
+      that the PNR column is a hash, not a number.
+    - Terminal:  cd server  ->  npm test
+      103 tests pass across 7 suites, on an in-memory MongoDB so your demo
+      data is never touched. This is a strong closing note.
+    - http://localhost:5173/project - the problem statement, objectives,
+      scope and feasibility, if your rubric asks for it.
+
+
+--------------------------------------------------------------------------------
+4. OPTIONAL EXTRAS IF YOU HAVE MORE TIME
+--------------------------------------------------------------------------------
+
+  Two accounts cannot show a 3-person chain, a women-only match, or a family
+  regroup. The 10 seeded accounts can, and they are already in your database
+  after `npm run seed`. Password for all of them: YatSwap@2026
+
+    3-PERSON CHAIN   sign in as meena@yatswap.demo -> Requests -> Find match
+                     -> "3-person chain swap found!". Meena takes Suresh's
+                     lower, Suresh takes Fatima's middle, Fatima takes
+                     Meena's upper. No two of them wanted each other's berth.
+                     This is the most technically impressive feature in the
+                     project - worth 60 seconds if you have them.
+
+    WOMEN ONLY       debjani@yatswap.demo -> Requests -> Find match
+                     -> matches only Priya, chip "Women only".
+
+    FAMILY REGROUP   lakshmi@yatswap.demo -> Regroup -> "Nair Family"
+                     -> one account holding 3 tickets split across coaches
+                     S6, S9 and S3, with a plan to gather them in S6.
+
+  ERROR HANDLING (quick, from the browser address bar)
+    http://localhost:5173/anything              -> 404 page
+    Add PNR 1000000001 a second time            -> 409 already registered
+    Manual journey, SL, berth 99                -> "A SL coach has berths 1-72"
+    Manual journey with a past date             -> refused
+    Stop the API, then reload a page            -> "Cannot reach YatSwap
+                                                    right now" + Try again
+
+
+--------------------------------------------------------------------------------
+5. TRAPS - THE THINGS THAT WILL BITE YOU
+--------------------------------------------------------------------------------
+
+  * Supabase "Confirm email" still ON -> you can never register ana or aki.
+    This is the number one way this demo fails. Fix it first, test it early.
+
+  * Running `npm run seed` AFTER registering ana and aki wipes their journeys
+    and requests (their logins survive). Seed first, always.
+
+  * Two tabs in the same browser window instead of two separate windows.
+    Both accounts share one session and you will log yourself out repeatedly.
+    Use one normal window and one incognito window.
+
+  * Ticking "Women travellers only" on Ana's request. Aki is male, so the
+    engine will refuse to pair them and "Find match" finds nothing.
+
+  * Using the PNR tab instead of the Manual tab for the journeys. Random PNRs
+    produce random trains, coaches and dates, so the two accounts never land
+    in the same matching pool.
+
+  * Putting ana and aki in coach S4, S5, S6, S3 or S9 on "today + 2". Those
+    are the seeded passengers' seats and dates - you will get a seat-already-
+    registered error, or a match with a seeded stranger instead of with aki.
+
+  * Giving both accounts the same berth number. Each seat can belong to only
+    one account; the second gets "This seat is already registered to another
+    YatSwap account".
+
+  * Giving ana and aki the SAME preferred language. The Translate button then
+    has nothing to do and that part of the demo falls flat.
+
+  * Expecting "Find match" to work from the second account too. Once the pair
+    is matched, their requests are no longer open. Run it from ana only.
+
+  * Forgetting that both accounts must accept before the codes appear. If you
+    only accept on one side, there is no code box yet.
+
+
+--------------------------------------------------------------------------------
+6. RESETTING BETWEEN A REHEARSAL AND THE REAL DEMO
+--------------------------------------------------------------------------------
+
+  You will want to rehearse, and a completed swap cannot be un-completed.
+  The clean reset:
+
+    1. cd d:\YatSwap  ->  npm run seed
+       This wipes every collection, including ana's and aki's profiles,
+       journeys, requests and the finished match. Their Supabase LOGINS
+       survive - you do not re-register.
+
+    2. Sign in as ana@gmail.com again. A fresh, blank profile is created
+       automatically on that first sign-in (trust score back to 50).
+
+    3. Because the profile is brand new, re-set Ana's details:
+       Profile -> Gender = Female, Priority category = Pregnant, Preferred
+       language = Hindi -> Save changes.
+       (Her name may come back as "ana" - fix it in "Full name" if you care.)
+
+    4. Sign in as aki@gmail.com, set Preferred language = English,
+       Gender = Male.
+
+    5. Re-add both S7 journeys and both requests from section 2.
+
+  Budget about 10 minutes for a reset. If you are short on time, rehearse
+  with two throwaway emails instead and leave ana/aki untouched and ready.
+
+  Note: deleting an account from Profile removes the data but NOT the Supabase
+  login, so you cannot re-register the same email afterwards - you can only
+  sign in again. Prefer `npm run seed` over "Delete account" for resets.
+
+
+--------------------------------------------------------------------------------
+7. IF SOMETHING BREAKS MID-DEMO
+--------------------------------------------------------------------------------
+
+  "Could not save request" / "Select one of your journeys"
+      The RequestForm fix did not reach the browser. Hard-refresh
+      (Ctrl+Shift+R). If it persists, restart `npm run dev`.
+
+  "Find match" says "No match yet"
+      Check, in this order:
+        - do BOTH accounts have a request with status Active/open?
+        - same train number AND the same journey date?
+        - same class (SL) and same coach (S7)?
+        - is Ana asking for LB and Aki for UB (not the same type)?
+        - is "Women travellers only" accidentally ticked on Ana?
+
+  "Cannot reach YatSwap right now"
+      The API or MongoDB is down. Start MongoDB, then `npm run dev`.
+
+  Sign-in fails for a seeded account
+      Run `npm run seed` - it resets their passwords to YatSwap@2026.
+
+  YatriBot gives short, generic answers / Translate fails
+      Groq is unreachable or the key is missing. Check
+      http://localhost:5000/api/health, or just skip Part 9 - the swap flow
+      is the heart of the demo, not the chatbot.
+
+  The whole thing is wedged
+      npm run seed, restart npm run dev, sign both accounts in again.
+      Keep this file open on a second screen during the demo.
+
+================================================================================
+ ONE-LINE SUMMARY OF THE DEMO
+ Ana has an upper berth and is pregnant. Aki has a lower berth and wants an
+ upper. Neither knows the other. YatSwap finds the swap, ranks it first
+ because Ana is a priority passenger, makes them both consent, blocks every
+ attempt to share a phone number or money, makes them confirm with codes in
+ person, moves the berths, and updates both trust scores.
+================================================================================

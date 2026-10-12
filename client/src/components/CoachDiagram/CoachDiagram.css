@@ -1,0 +1,492 @@
+/* ==========================================================================
+   CoachDiagram styling - Realistic railway layout rendering
+   ========================================================================== */
+
+.coach-diagram {
+  min-width: 0;
+  margin: 0;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+
+  /* One berth cell's footprint, shared by the grid templates, the cells and
+     the hatched empty slots so every bay keeps the same rhythm. A cell holds
+     up to three stacked lines - number, type, and a mark tag such as YOU or
+     P1 - so it needs the height to show all three without them touching. */
+  --berth-w: 46px;
+  --berth-h: 44px;
+}
+
+.coach-diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.coach-diagram-head h2,
+.coach-diagram-head h3,
+.coach-diagram-head h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: var(--c-navy);
+}
+
+.coach-diagram-badges {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: var(--radius-xs);
+}
+
+.badge--summary {
+  background: var(--c-surface-2);
+  color: var(--c-text-secondary);
+}
+
+.badge--verified {
+  background: var(--c-success-100);
+  color: var(--c-success);
+}
+
+.badge--illustrative {
+  background: var(--c-warning-100);
+  color: var(--c-warning);
+}
+
+.coach-diagram-orient {
+  font-size: 0.8125rem;
+  color: var(--c-text-secondary);
+  margin: 0 0 var(--space-3);
+  line-height: 1.4;
+}
+
+/* Scroll container */
+.coach-diagram-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-2);
+}
+
+.coach-track {
+  display: flex;
+  position: relative;
+  width: max-content;
+  padding-block: 16px;
+  /* Side padding plus a wider gap between bays gives the exchange connectors
+     somewhere to bow out to (see ExchangeConnectors.jsx), instead of arcing
+     back across the berth numbers. */
+  padding-inline: 10px;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+
+/* End fixtures */
+.coach-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-surface-2);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius-xs);
+  min-width: 52px;
+}
+
+.coach-fixture {
+  font-size: 0.75rem;
+  color: var(--c-text-muted);
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Sections */
+.coach-section {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xs);
+  background: var(--c-surface);
+  padding: var(--space-2);
+  min-width: max-content;
+}
+
+.coach-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: 1px solid var(--c-border-soft);
+  padding-bottom: 4px;
+}
+
+.coach-section-label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+.coach-section-range {
+  font-size: 0.6875rem;
+  color: var(--c-text-muted);
+}
+
+.coach-gap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-3);
+  font-size: 0.75rem;
+  color: var(--c-text-muted);
+  font-style: italic;
+  border: 1px dashed var(--c-border-soft);
+  border-radius: var(--radius-xs);
+}
+
+/* Section Grids */
+.coach-section-grid {
+  display: grid;
+  gap: 5px;
+}
+
+.coach-section-grid--tiered {
+  grid-template-columns: repeat(2, minmax(var(--berth-w), auto));
+}
+
+.coach-section-grid--compartment {
+  grid-auto-columns: minmax(var(--berth-w), auto);
+  grid-auto-flow: column;
+}
+
+.coach-section-grid--seating {
+  grid-template-columns: minmax(var(--berth-w), auto);
+}
+
+/* Aisle & Corridor rows */
+.aisle-row,
+.corridor-row {
+  height: 12px;
+  background: var(--c-surface-2);
+  border-radius: 2px;
+}
+
+/* Empty structural slot */
+.berth-slot-empty {
+  min-width: var(--berth-w);
+  min-height: var(--berth-h);
+  background: repeating-linear-gradient(45deg, var(--c-surface-2) 0 4px, var(--c-border-soft) 4px 6px);
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius-xs);
+}
+
+.section-marker-table {
+  text-align: center;
+  font-size: 0.6875rem;
+  color: var(--c-text-muted);
+  padding: 2px 0;
+  border-top: 2px solid var(--c-border);
+  margin-top: 4px;
+}
+
+/* Berth Cell */
+.coach-berth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-width: var(--berth-w);
+  min-height: var(--berth-h);
+  padding: 2px 3px;
+  gap: 1px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-xs);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-family: inherit;
+  text-align: center;
+  cursor: default;
+  user-select: none;
+}
+
+button.coach-berth {
+  cursor: pointer;
+}
+
+/* The berth number is the one thing to read at a glance; the type code and
+   any mark tag are supporting detail, so they stay deliberately smaller. */
+.berth-num {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.berth-type {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--c-text-muted);
+}
+
+/* A small solid pill, so a tag reads as a label on the berth rather than as
+   another line of berth text. */
+.berth-tag {
+  font-size: 0.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: var(--c-navy);
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Mark styles */
+.coach-berth.is-yours {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+  color: #ffffff;
+}
+.coach-berth.is-yours .berth-type {
+  color: rgba(255, 255, 255, 0.78);
+}
+/* Invert the pill on the navy cell, where a navy pill would disappear. */
+.coach-berth.is-yours .berth-tag {
+  background: #fff;
+  color: var(--c-navy);
+}
+
+.coach-berth.is-receive {
+  background: repeating-linear-gradient(45deg, var(--c-surface) 0 4px, var(--c-copper-light) 4px 8px);
+  border: 2px solid var(--c-copper-dark);
+  color: var(--c-copper-ink);
+}
+.coach-berth.is-receive .berth-type {
+  color: var(--c-copper-ink);
+}
+.coach-berth.is-receive .berth-tag {
+  background: var(--c-copper-dark);
+  color: #fff;
+}
+
+.coach-berth.is-participant {
+  border: 2px solid var(--c-navy);
+  color: var(--c-navy);
+}
+
+.coach-berth.is-open {
+  border: 2px dashed #586678;
+}
+
+.coach-berth.is-group {
+  border: 2px solid var(--c-success);
+}
+
+.coach-berth.is-ineligible {
+  background: repeating-linear-gradient(45deg, var(--c-navy) 0 6px, #2e4a66 6px 9px);
+  color: #ffffff;
+}
+.coach-berth.is-ineligible .berth-type {
+  color: rgba(255, 255, 255, 0.78);
+}
+.coach-berth.is-ineligible .berth-tag {
+  background: #fff;
+  color: var(--c-navy);
+}
+
+.coach-berth.is-highlight {
+  outline: 2px dotted var(--c-success);
+  outline-offset: -2px;
+}
+.coach-berth.is-highlight::after {
+  content: '\2713';
+  position: absolute;
+  top: 1px;
+  right: 3px;
+  font-size: 0.5625rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--c-success);
+}
+
+.coach-berth.is-muted {
+  background: var(--c-surface-2) !important;
+  border-color: var(--c-border) !important;
+  color: var(--c-text-muted) !important;
+}
+
+/* Selected state */
+.coach-berth[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--c-surface), 0 0 0 4px var(--c-navy), inset 0 -4px 0 var(--c-navy);
+}
+.coach-berth[aria-pressed="true"]::before {
+  content: '\25BC';
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 0.5rem;
+  line-height: 1;
+  color: inherit;
+}
+
+/* NIT 2 rule: yours berth selected */
+.coach-berth.is-yours[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--c-surface), 0 0 0 4px var(--c-navy), inset 0 -4px 0 var(--c-surface);
+}
+
+/* Focus state */
+.coach-berth:focus-visible {
+  outline: 2px dashed var(--c-navy);
+  outline-offset: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Detail panel */
+.coach-diagram-detail {
+  margin: var(--space-3) 0 var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  color: var(--c-text);
+  line-height: 1.4;
+}
+
+/* Legend */
+.coach-diagram-legend {
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--c-border-soft);
+}
+
+.legend-items {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--c-text-secondary);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  min-width: 24px;
+}
+
+.legend-chip--yours { background: var(--c-navy); color: #ffffff; }
+.legend-chip--receive { border: 1.5px solid var(--c-copper-dark); color: var(--c-copper-ink); }
+.legend-chip--participant { border: 1.5px solid var(--c-navy); color: var(--c-navy); }
+.legend-chip--open { border: 1.5px dashed #586678; color: var(--c-text); }
+.legend-chip--group { border: 1.5px solid var(--c-success); color: var(--c-success); }
+.legend-chip--ineligible { background: #2e4a66; color: #ffffff; }
+.legend-chip--highlight { outline: 1.5px dotted var(--c-success); color: var(--c-success); }
+.legend-chip--selected { box-shadow: 0 0 0 2px var(--c-navy); color: var(--c-navy); }
+.legend-chip--focus { outline: 1.5px dashed var(--c-navy); width: 14px; height: 14px; }
+
+/* Layout info details */
+.coach-layout-info {
+  margin-top: var(--space-3);
+  font-size: 0.8125rem;
+  color: var(--c-text-secondary);
+}
+
+.coach-layout-info summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--c-text);
+  padding: 4px 0;
+}
+
+.layout-info-content {
+  padding: var(--space-2) 0 0;
+  line-height: 1.45;
+}
+
+.layout-sources ul {
+  list-style: disc;
+  margin: 4px 0 0 var(--space-4);
+}
+
+.layout-sources a {
+  color: var(--c-navy);
+  text-decoration: underline;
+}
+
+/* Connectors Layer */
+.exchange-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* SwapDiagrams */
+.swap-diagrams {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.swap-multi-coach-notice {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--c-text-secondary);
+  margin-bottom: var(--space-1);
+}
+
+.exchange-steps {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--c-text);
+}
+
+.exchange-step-item {
+  margin-bottom: 4px;
+}
+
+.swap-diagrams-status {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-top: var(--space-2);
+  color: var(--c-navy);
+}
+
+.swap-diagrams-status.status--completed { color: var(--c-success); }
+.swap-diagrams-status.status--declined { color: var(--c-danger); }

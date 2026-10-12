@@ -1,0 +1,438 @@
+/* ==========================================================================
+   MatchCard
+   One card design, two layouts:
+     .match-card          single column (grids of 2-3 cards, /matches list)
+     .match-card.is-wide  three columns (a single match with the full width)
+   ========================================================================== */
+.match-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-top: 4px solid var(--c-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.match-card:hover {
+  border-color: var(--c-border);
+  box-shadow: var(--shadow);
+}
+.match-card.status-accepted {
+  border-top-color: var(--c-accent);
+}
+.match-card.status-completed {
+  border-top-color: var(--c-success);
+}
+.match-card.status-declined {
+  border-top-color: var(--c-border);
+  opacity: 0.7;
+}
+.match-card.needs-action {
+  border-top-color: var(--c-accent);
+}
+
+/* Embedded match card (e.g. inside a parent card on dashboard) */
+.match-card.is-embedded {
+  background: transparent;
+  border: none;
+  border-top: none;
+  box-shadow: none;
+  padding: 0;
+}
+.match-card.is-embedded:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .match-card:not(.is-embedded) {
+    padding: var(--space-6);
+  }
+}
+
+/* ---------- Header ---------- */
+.match-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.match-card-headings {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+/* Pinned to the sans face and weight: the card is rendered at heading level
+   2 on /matches and 3 on the dashboard, and must look identical in both. */
+.match-card-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.match-card-title a {
+  color: var(--c-navy);
+  text-decoration: none;
+}
+/* stretched link: whole card clickable, text still selectable */
+.match-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.match-card:has(.match-card-title a:focus-visible) {
+  outline: 3px solid var(--c-brown);
+  outline-offset: 2px;
+}
+.match-card-title a:focus-visible {
+  outline: none;
+}
+.match-card-sub {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--c-text-secondary);
+}
+.match-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  align-items: flex-start;
+}
+
+/* ---------- Shared group scaffolding ---------- */
+.match-card-group {
+  min-width: 0;
+}
+.match-card-group-label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--c-text-muted);
+}
+
+/* ---------- Your exchange ---------- */
+.match-card-swap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 800;
+  font-size: var(--fs-md);
+}
+.match-card-swap .give,
+.match-card-swap .get {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+.match-card-swap .give {
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  color: var(--c-text-secondary);
+}
+.match-card-swap .get {
+  background: var(--c-success-100);
+  border: 1px solid transparent;
+  color: #1f5c3b;
+}
+.match-card-swap .arrow {
+  display: inline-flex;
+  flex: none;
+  color: var(--c-brown);
+}
+.match-card-progress {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+/* ---------- Journey ---------- */
+/* 112px keeps "SBC -> NDLS" on one line; narrow cards drop to two columns
+   rather than wrapping the route. */
+.match-card-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+.match-card-meta dt {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--c-text-muted);
+}
+.match-card-meta dd {
+  margin: 2px 0 0;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--c-navy);
+  overflow-wrap: break-word;
+}
+
+/* ---------- Berth layout ----------
+   The diagram keeps its own card chrome on the detail page; inside a match
+   summary it drops the border and the long orientation sentence so it reads
+   as a compact illustration rather than a nested panel. */
+.match-card-diagram-wrap {
+  min-width: 0;
+}
+.match-card .coach-diagram {
+  /* In one column the diagram must not stretch the whole card width, or the
+     bay strip floats in a wide empty box. */
+  max-width: 560px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface-2);
+  box-shadow: none;
+}
+.match-card .coach-diagram-orient {
+  display: none;
+}
+.match-card .coach-diagram-head {
+  margin-bottom: var(--space-2);
+}
+.match-card .coach-diagram-head h2,
+.match-card .coach-diagram-head h3,
+.match-card .coach-diagram-head h4 {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+.match-card .coach-diagram-scroll {
+  background: var(--c-surface);
+}
+
+/* ---------- Exchange + people block ---------- */
+.match-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* ---------- Co-passengers ---------- */
+.match-card-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.match-card-people li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+  font-size: var(--fs-sm);
+}
+.match-card-people .name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--c-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.match-card-people .trust-chip {
+  flex: none;
+}
+.tick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--c-surface-2);
+  color: var(--c-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+}
+.tick.is-yes {
+  background: var(--c-success);
+  color: #fff;
+}
+
+/* ---------- Pending action: the one thing the card is asking for ---------- */
+.match-card-action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: auto 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.match-card-action-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent-600);
+}
+
+/* ==========================================================================
+   Collapsible card ("View more")
+   Used on the dashboard: the summary keeps the header, the exchange and the
+   pending action; the journey, the co-passengers and the berth layout wait
+   behind the toggle. The toggle must be raised above the stretched title
+   link (.match-card-title a::after covers the whole card) or the click
+   navigates to the match instead of opening the panel.
+   ========================================================================== */
+.match-card-foot {
+  margin: auto 0 0;
+}
+.match-card-more {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  margin-left: calc(var(--space-3) * -1);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--c-primary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.match-card-more:hover {
+  background: var(--c-surface-2);
+}
+.match-card-more:focus-visible {
+  outline: 3px solid var(--c-brown);
+  outline-offset: 2px;
+}
+.match-card-more-chevron {
+  flex: none;
+  transition: transform var(--transition);
+}
+.match-card-more[aria-expanded='true'] .match-card-more-chevron {
+  transform: rotate(180deg);
+}
+
+.match-card-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--c-border-soft);
+}
+.match-card-panel-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+/* The summary row should not stretch to fill a tall grid cell when the card
+   is only a few lines high; the toggle already takes the bottom slot. */
+.match-card.is-collapsible .match-card-action {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Wide layout - driven by the card's own cell, not the viewport.
+   The grid cells that hold match cards declare `container-type: inline-size`
+   (see Dashboard.css / Matches.css), so a card that happens to have 680px or
+   more to itself rearranges into two balanced columns: the written detail
+   and the pending action on the left, the berth layout on the right. The
+   left column distributes its blocks over the diagram's height, so the card
+   is never left with a dead corner.
+   ========================================================================== */
+@container (min-width: 680px) {
+  .match-card:not(.is-collapsible) {
+    display: grid;
+    column-gap: var(--space-6);
+    row-gap: var(--space-5);
+    grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'head   head'
+      'main   diagram'
+      'action diagram';
+  }
+  /* No pending action: drop the row rather than leave an empty one. */
+  .match-card:not(.is-collapsible):not(:has(> .match-card-action)) {
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'head head'
+      'main diagram';
+  }
+  .match-card:not(.is-collapsible) > .match-card-head {
+    grid-area: head;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--c-border-soft);
+  }
+  .match-card:not(.is-collapsible) > .match-card-main {
+    grid-area: main;
+    height: 100%;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+  .match-card:not(.is-collapsible) > .match-card-group--diagram {
+    grid-area: diagram;
+    align-self: start;
+  }
+  .match-card:not(.is-collapsible) > .match-card-action {
+    grid-area: action;
+    margin: 0;
+  }
+  /* Wide enough for the diagram to use the room it is given, in the right
+     column of a full card or across an opened "View more" panel. */
+  .match-card .coach-diagram {
+    max-width: none;
+  }
+  /* The exchange is the headline fact when there is room, so it gets some. */
+  .match-card:not(.is-collapsible) .match-card-swap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+    font-size: var(--fs-lg);
+  }
+  .match-card:not(.is-collapsible) .match-card-swap .give,
+  .match-card:not(.is-collapsible) .match-card-swap .get {
+    padding: var(--space-3) var(--space-4);
+    text-align: center;
+  }
+  .match-card:not(.is-collapsible) .match-card-swap .arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+  }
+
+  /* An opened panel has the full card width, so the journey and the people
+     sit beside the layout instead of stacking into a very tall card.
+     `:not([hidden])` matters: a `display` declaration this specific would
+     otherwise beat the browser's `[hidden] { display: none }`. */
+  .match-card.is-collapsible .match-card-panel:not([hidden]) {
+    display: grid;
+    column-gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+    align-items: start;
+  }
+}

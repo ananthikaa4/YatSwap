@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" role="img" aria-labelledby="t d">
+  <title id="t">Coach bay swap illustration</title>
+  <desc id="d">A sleeper coach bay with lower, middle and upper berths. A brown arrow shows a swap between the upper and lower berth.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E4C9"/>
+      <stop offset="1" stop-color="#D3D4C0"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8B5E3C"/>
+    </marker>
+  </defs>
+  <rect width="520" height="400" rx="28" fill="url(#bg)"/>
+  <!-- coach shell -->
+  <rect x="40" y="40" width="440" height="300" rx="18" fill="#ffffff" stroke="#0A2947" stroke-width="4"/>
+  <!-- left stack -->
+  <g fill="#ECEDE3" stroke="#0A2947" stroke-width="3">
+    <rect x="70" y="80" width="150" height="34" rx="8"/>
+    <rect x="70" y="170" width="150" height="34" rx="8"/>
+    <rect x="70" y="260" width="150" height="34" rx="8"/>
+  </g>
+  <!-- right stack -->
+  <g fill="#ECEDE3" stroke="#0A2947" stroke-width="3">
+    <rect x="300" y="80" width="150" height="34" rx="8"/>
+    <rect x="300" y="170" width="150" height="34" rx="8"/>
+    <rect x="300" y="260" width="150" height="34" rx="8" fill="#F3E4C9"/>
+  </g>
+  <g font-family="Lato, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0A2947">
+    <text x="145" y="103" text-anchor="middle">UB</text>
+    <text x="145" y="193" text-anchor="middle">MB</text>
+    <text x="145" y="283" text-anchor="middle">LB</text>
+    <text x="375" y="103" text-anchor="middle">UB</text>
+    <text x="375" y="193" text-anchor="middle">MB</text>
+    <text x="375" y="283" text-anchor="middle">LB</text>
+  </g>
+  <!-- swap arrows -->
+  <path d="M225 97 C 290 120, 290 240, 300 270" fill="none" stroke="#8B5E3C" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M300 286 C 230 300, 220 160, 225 115" fill="none" stroke="#0A2947" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+  <!-- passengers -->
+  <circle cx="110" cy="62" r="14" fill="#0A2947"/>
+  <circle cx="420" cy="242" r="14" fill="#8B5E3C"/>
+  <text x="260" y="372" text-anchor="middle" font-family="Lato, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0A2947">Upper ⇄ Lower, with consent</text>
+</svg>

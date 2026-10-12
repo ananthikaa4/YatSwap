@@ -1,0 +1,23 @@
+node_modules/
+dist/
+build/
+
+# Secrets - never commit these. Share .env.example instead.
+.env
+.env.local
+.env.*.local
+
+*.log
+npm-debug.log*
+.DS_Store
+coverage/
+.vite/
+
+# Local MongoDB data directory (~300 MB of binary WiredTiger files)
+.mongo-data/
+
+# Agent working notes, rehearsal scripts and screenshot captures (~125 MB)
+.agents/
+
+# Expo local cache (the root package.json pulls expo in as a dependency)
+.expo/

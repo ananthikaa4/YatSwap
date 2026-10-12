@@ -1,0 +1,1263 @@
+/* ==========================================================================
+   Dashboard
+   --------------------------------------------------------------------------
+   One content grid for the whole page. `.dash` owns the vertical rhythm
+   (a single 32px gap between sections) so no section carries its own
+   margins, and every section stretches to the same width as the one above
+   it - the container and gutter come from .app-main in global.css.
+
+   Spacing uses the 8 / 16 / 24 / 32 steps of the scale
+   (--space-2 / --space-4 / --space-6 / --space-8).
+   ========================================================================== */
+.dash {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+@media (min-width: 768px) {
+  .dash {
+    gap: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   A. Welcome banner
+   Greeting left, primary actions right, both vertically centred. Compact by
+   design: it introduces the page, it is not the page.
+   ========================================================================== */
+.dash-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: #fff;
+  background: var(--band);
+  box-shadow: var(--shadow-lg);
+}
+/* Railway hint: faint sleepers on the right, a copper rail along the bottom */
+.dash-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(42%, 320px);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.07) 0 2px,
+    transparent 2px 16px
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+  mask-image: linear-gradient(90deg, transparent, #000);
+  pointer-events: none;
+}
+.dash-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--cta);
+}
+.dash-hero-text {
+  position: relative;
+  min-width: 0;
+}
+.dash-hero-eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--c-copper-light);
+}
+.dash-hero h1 {
+  margin: 0;
+  color: #fff;
+  /* 26px -> 32px: a page title, not a billboard */
+  font-size: clamp(1.625rem, calc(0.9 * var(--vw) + 1.1rem), 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.dash-hero-sub {
+  max-width: 62ch;
+  margin: var(--space-2) 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+}
+.dash-hero-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+.dash-hero .btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.dash-hero .btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* ==========================================================================
+   B. Trust score + statistics
+   One summary row: the trust card, then four equal statistic tracks. The
+   nested .dash-stats grid repeats the same gap, so the five cards read as a
+   single five-column row that is top-aligned and equal in height.
+   ========================================================================== */
+/* ==========================================================================
+   B. CARTOON-REALISTIC TRAIN CONVOY & RAILROAD TRACK
+   Connecting Trust score (Locomotive Engine) + 4 Stats (Coaches S1-S4)
+   ========================================================================== */
+.train-station-track {
+  position: relative;
+  margin-bottom: var(--space-6);
+  padding: var(--space-2) 0;
+}
+
+/* Overhead Route & Railway Signal Indicator */
+.train-signal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  padding: 0 var(--space-1);
+}
+
+.train-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px;
+  background: linear-gradient(135deg, rgba(27, 68, 112, 0.08), rgba(180, 83, 9, 0.09));
+  border: 1px solid rgba(27, 68, 112, 0.16);
+  border-radius: 999px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--c-navy);
+  letter-spacing: 0.04em;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.route-loco-icon {
+  font-size: 1rem;
+  display: inline-block;
+  animation: trainLocoWobble 2.6s ease-in-out infinite;
+}
+
+.route-num {
+  font-weight: 800;
+  color: var(--c-accent-700);
+}
+
+.route-sep {
+  opacity: 0.35;
+}
+
+.train-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #15803d;
+  text-transform: uppercase;
+}
+
+.signal-led-glow {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e, 0 0 16px rgba(34, 197, 94, 0.55);
+  animation: signalPulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes signalPulse {
+  0% { transform: scale(0.9); opacity: 0.8; box-shadow: 0 0 6px #22c55e; }
+  100% { transform: scale(1.15); opacity: 1; box-shadow: 0 0 12px #22c55e, 0 0 20px rgba(34, 197, 94, 0.6); }
+}
+
+@keyframes trainLocoWobble {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(-3deg) translateY(-1px); }
+  75% { transform: rotate(3deg) translateY(-1px); }
+}
+
+/* Horizontal Train Convoy Track Wrapper */
+.train-convoy-scroll {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 44px 16px 20px 20px;
+  margin: 0 -16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(27, 68, 112, 0.2) transparent;
+}
+
+.train-convoy-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.train-convoy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.train-convoy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(27, 68, 112, 0.2);
+  border-radius: 999px;
+}
+
+/* The Unified Train Assembly: 5 Connected Cars */
+.dash-summary.train-convoy {
+  display: flex;
+  align-items: stretch;
+  gap: 26px; /* bridged exactly by .train-coupler-bridge */
+  min-width: 980px;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+/* Individual Train Car Base */
+.train-car {
+  position: relative;
+  animation: trainChug 3.4s ease-in-out infinite;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.train-car:hover {
+  transform: translateY(-4px);
+  z-index: 6;
+}
+
+/* CAR 0: LOCOMOTIVE ENGINE (Trust Score) */
+.train-engine-car {
+  flex: 1.45 1 310px;
+  min-width: 295px;
+  animation-delay: 0s;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-trust.train-engine-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-5);
+  padding-top: calc(var(--space-5) + 6px);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow: visible;
+}
+
+.dash-trust .card-header {
+  margin-bottom: var(--space-3);
+}
+.dash-trust .trust-badge {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.dash-trust .trust-head {
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.dash-trust .trust-score {
+  order: -2;
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.3s ease;
+  animation: numberEntrance 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.dash-trust .trust-score .muted {
+  font-size: var(--fs-sm);
+}
+.dash-trust .trust-icon {
+  order: -1;
+  color: var(--c-brown);
+  transition: transform 0.4s ease;
+}
+.dash-trust .trust-label {
+  flex: none;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--c-text-secondary);
+}
+.dash-trust .trust-meter {
+  height: 10px;
+}
+.dash-trust-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--c-text-secondary);
+}
+.dash-trust-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-brown);
+}
+
+.train-engine-car:hover .trust-score {
+  transform: translateY(-2px) scale(1.08);
+  text-shadow: 0 4px 14px rgba(27, 68, 112, 0.25);
+}
+.train-engine-car:hover .trust-icon {
+  animation: starSpin 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes starSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.3); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Engine Roof Decor: Chimney with animated steam clouds & whistle */
+.train-chimney-assembly {
+  position: absolute;
+  top: -32px;
+  left: 36px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.train-chimney-pipe {
+  position: relative;
+  width: 22px;
+  height: 32px;
+  background: linear-gradient(180deg, #1e293b 0%, #334155 40%, #0f172a 100%);
+  border-radius: 4px 4px 1px 1px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  border: 1px solid #475569;
+}
+
+.train-chimney-pipe::before {
+  /* Brass flared cap */
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 28px;
+  height: 6px;
+  background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* 3 Looping Cartoon Steam Clouds */
+.steam-puff {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.8) 60%, rgba(226, 232, 240, 0) 100%);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
+  pointer-events: none;
+}
+
+.steam-puff-1 {
+  width: 14px;
+  height: 14px;
+  animation: steamRise1 2.4s ease-out infinite;
+}
+.steam-puff-2 {
+  width: 18px;
+  height: 18px;
+  animation: steamRise2 2.4s ease-out infinite 0.8s;
+}
+.steam-puff-3 {
+  width: 24px;
+  height: 24px;
+  animation: steamRise3 2.4s ease-out infinite 1.6s;
+}
+
+@keyframes steamRise1 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  20% {
+    opacity: 0.85;
+    transform: translate(-50%, -10px) scale(0.85);
+  }
+  65% {
+    opacity: 0.45;
+    transform: translate(-30%, -28px) scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10%, -44px) scale(2.1);
+  }
+}
+
+@keyframes steamRise2 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  20% {
+    opacity: 0.85;
+    transform: translate(-45%, -12px) scale(0.9);
+  }
+  65% {
+    opacity: 0.4;
+    transform: translate(-20%, -32px) scale(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(5%, -50px) scale(2.4);
+  }
+}
+
+@keyframes steamRise3 {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.4);
+  }
+  20% {
+    opacity: 0.9;
+    transform: translate(-50%, -14px) scale(1);
+  }
+  65% {
+    opacity: 0.35;
+    transform: translate(-15%, -36px) scale(1.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(15%, -56px) scale(2.7);
+  }
+}
+
+/* Brass Whistle */
+.train-brass-whistle {
+  position: relative;
+  width: 8px;
+  height: 18px;
+  background: linear-gradient(90deg, #92400e, #f59e0b, #d97706);
+  border-radius: 4px 4px 1px 1px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  margin-bottom: 2px;
+}
+
+.whistle-jet {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  animation: whistlePuff 1.8s ease-in-out infinite;
+}
+
+@keyframes whistlePuff {
+  0%, 80%, 100% { opacity: 0; transform: translate(-50%, 0) scale(0.3); }
+  90% { opacity: 0.85; transform: translate(-30%, -7px) scale(1.3); }
+}
+
+/* Engine Front Headlight */
+.train-engine-headlight {
+  position: absolute;
+  top: 36px;
+  left: -11px;
+  width: 22px;
+  height: 22px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.headlight-casing {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #f59e0b 20%, #78350f 80%);
+  border: 2px solid #b45309;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.headlight-lens {
+  position: absolute;
+  inset: 3px;
+  background: radial-gradient(circle, #fffbeb 30%, #fde047 80%, #eab308 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 10px #fde047, 0 0 20px rgba(250, 204, 21, 0.85);
+}
+
+.headlight-beam {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  width: 95px;
+  height: 54px;
+  background: linear-gradient(270deg, rgba(254, 240, 138, 0.45) 0%, rgba(254, 240, 138, 0.15) 60%, transparent 100%);
+  clip-path: polygon(100% 35%, 100% 65%, 0% 100%, 0% 0%);
+  filter: blur(1.5px);
+  animation: headlightPulse 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes headlightPulse {
+  0% { opacity: 0.65; transform: translateY(-50%) scaleX(0.95); }
+  100% { opacity: 1; transform: translateY(-50%) scaleX(1.08); }
+}
+
+/* Engine Front Cowcatcher */
+.train-cowcatcher-grill {
+  position: absolute;
+  bottom: -16px;
+  left: -8px;
+  width: 28px;
+  height: 22px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  clip-path: polygon(0% 100%, 100% 100%, 80% 0%, 20% 0%);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 3px;
+  z-index: 4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  border-bottom: 2px solid #475569;
+}
+
+.cowcatcher-bar {
+  width: 2px;
+  height: 70%;
+  background: #94a3b8;
+  border-radius: 1px;
+}
+
+/* Car Plates (Embossed Metallic Badges) */
+.train-car-plate {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  z-index: 3;
+  text-transform: uppercase;
+}
+
+.engine-plate {
+  background: linear-gradient(180deg, #881337 0%, #4c0519 100%);
+  border: 1px solid #fda4af;
+  color: #fff1f2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.coach-plate {
+  background: linear-gradient(180deg, #1e3a5f 0%, #0f243f 100%);
+  border: 1px solid #93c5fd;
+  color: #eff6ff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.plate-rivet {
+  width: 3px;
+  height: 3px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Coach Roof Striping */
+.coach-roof-rim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+  z-index: 2;
+}
+
+.coach-stripe-navy {
+  height: 4px;
+  background: linear-gradient(90deg, #1e3a8a, #2563eb, #1e3a8a);
+}
+
+.coach-stripe-gold {
+  height: 2px;
+  background: linear-gradient(90deg, #d97706, #fbbf24, #d97706);
+}
+
+.coach-stripe-crimson {
+  height: 4px;
+  background: linear-gradient(90deg, #991b1b, #dc2626, #991b1b);
+}
+
+/* CARS 1-4: COACHES CONTAINER */
+.dash-stats.train-coaches {
+  flex: 3.55 1 660px;
+  display: flex;
+  gap: 26px; /* bridged by couplers */
+  margin: 0;
+  min-width: 660px;
+}
+
+/* Individual Coach Card */
+.train-coach-car {
+  flex: 1 1 150px;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column-reverse; /* number on top, label below */
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  padding-top: calc(var(--space-4) + 10px);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: box-shadow var(--transition), border-color var(--transition);
+  overflow: visible;
+}
+
+.train-coach-car:hover {
+  border-color: var(--c-border);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.coach-1 { animation-delay: 0.16s; }
+.coach-2 { animation-delay: 0.32s; }
+.coach-3 { animation-delay: 0.48s; }
+.coach-4 { animation-delay: 0.64s; }
+
+/* Subtle Train Chug Idle Rocking */
+@keyframes trainChug {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-1.5px) rotate(-0.15deg);
+  }
+  50% {
+    transform: translateY(0.5px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-1px) rotate(0.15deg);
+  }
+}
+
+.train-coach-car dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--c-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+}
+
+.stat-icon.train-stat-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--c-text-muted);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.coach-1:hover .stat-icon {
+  transform: translateX(4px) scale(1.15);
+}
+.coach-2:hover .stat-icon {
+  transform: rotate(180deg) scale(1.15);
+}
+.coach-3:hover .stat-icon {
+  transform: translateY(-3px) scale(1.2);
+}
+.coach-4:hover .stat-icon {
+  transform: rotate(45deg) scale(1.25);
+  color: var(--c-brown);
+}
+
+.train-coach-car dd {
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--c-navy);
+}
+
+.train-num-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Animated Numbers with Entrance & Bounce Interactions */
+.train-animated-num {
+  display: inline-block;
+  color: inherit;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.3s ease, color 0.2s ease;
+  animation: numberEntrance 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes numberEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.75);
+  }
+  70% {
+    transform: translateY(-4px) scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.train-coach-car:hover .train-animated-num {
+  transform: translateY(-5px) scale(1.16);
+  text-shadow: 0 4px 14px rgba(27, 68, 112, 0.28);
+  color: var(--c-accent-600);
+}
+
+/* Yatri Points Coach Accent */
+.train-coach-car:last-child dd,
+.train-coach-car:last-child .train-num-link {
+  color: var(--c-accent-700);
+}
+.train-coach-car:last-child .stat-icon {
+  color: var(--c-brown);
+}
+.train-coach-car:last-child:hover .train-animated-num {
+  color: var(--c-accent-700);
+  text-shadow: 0 4px 16px rgba(180, 83, 9, 0.38);
+}
+
+/* Inter-coach Gangway Couplers (Physically bridging adjacent cars) */
+.train-coupler-bridge {
+  position: absolute;
+  top: 50%;
+  right: -26px;
+  width: 26px;
+  height: 56px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Accordion gangway bellows (rubber vestibule corridor) */
+.coupler-gangway-bellows {
+  width: 26px;
+  height: 40px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1e293b 0px,
+    #1e293b 3px,
+    #0f172a 3px,
+    #0f172a 6.5px
+  );
+  border-top: 2px solid #334155;
+  border-bottom: 2px solid #334155;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+/* Steel buffer piston & knuckle joint */
+.coupler-buffer-piston {
+  width: 22px;
+  height: 6px;
+  margin-top: 2px;
+  background: linear-gradient(180deg, #94a3b8 0%, #475569 50%, #1e293b 100%);
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.coupler-knuckle-joint {
+  width: 10px;
+  height: 8px;
+  margin-top: -1px;
+  background: radial-gradient(circle, #f59e0b 20%, #475569 80%);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Bogie Wheels Underneath Each Car */
+.train-bogie-assembly {
+  position: absolute;
+  bottom: -15px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.engine-bogie {
+  left: 20px;
+  right: 20px;
+}
+
+.coach-bogie {
+  left: 16px;
+  right: 16px;
+}
+
+.bogie-wheelset {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.train-wheel {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #94a3b8 35%, #475569 70%, #1e293b 100%);
+  border: 2px solid #0f172a;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  transition: transform 0.4s ease;
+}
+
+.wheel-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde047 20%, #b45309 90%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.wheel-counterweight {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 4px;
+  background: #334155;
+  border-radius: 0 0 4px 4px;
+}
+
+.bogie-axle-beam {
+  height: 4px;
+  width: 14px;
+  background: linear-gradient(180deg, #64748b, #334155);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.bogie-suspension-coil {
+  width: 14px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #eab308 0px,
+    #eab308 2px,
+    #78350f 2px,
+    #78350f 4px
+  );
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.train-car:hover .train-wheel {
+  transform: rotate(40deg);
+}
+
+/* Last Coach Rear Guard Marker & Indian Railways "LV" Sign */
+.train-guard-marker {
+  position: absolute;
+  top: 14px;
+  right: -14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.guard-blinking-red {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #7f1d1d;
+  box-shadow: 0 0 8px #ef4444, 0 0 18px rgba(239, 68, 68, 0.75);
+  animation: guardLampBlink 1.4s ease-in-out infinite;
+}
+
+@keyframes guardLampBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.85); box-shadow: none; }
+}
+
+.guard-lv-sign {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #facc15;
+  border: 1.5px solid #854d0e;
+  color: #854d0e;
+  font-size: 0.55rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Continuous Railroad Track Underneath all 5 Cars */
+.train-railroad-track {
+  position: relative;
+  width: 100%;
+  min-width: 980px;
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.track-rail-top {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 35%, #64748b 70%, #334155 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Steel Rail Travelling Light Glint */
+.track-rail-top::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150px;
+  width: 150px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.8) 50%, transparent 100%);
+  animation: railGlint 4.5s ease-in-out infinite;
+}
+
+@keyframes railGlint {
+  0% { left: -150px; }
+  35%, 100% { left: 100%; }
+}
+
+.track-sleepers-bed {
+  height: 10px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #5c4033 0px,
+    #5c4033 10px,
+    transparent 10px,
+    transparent 24px
+  );
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  margin: 1px 0;
+}
+
+.track-rail-bottom {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(180deg, #94a3b8 0%, #475569 100%);
+  opacity: 0.8;
+}
+
+.track-ballast-bed {
+  height: 7px;
+  width: 100%;
+  background: linear-gradient(180deg, #d6d3d1 0%, #a8a29e 50%, transparent 100%);
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .train-car,
+  .route-loco-icon,
+  .signal-led-glow,
+  .steam-puff,
+  .whistle-jet,
+  .headlight-beam,
+  .guard-blinking-red,
+  .track-rail-top::after {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   C. Context banners
+   ========================================================================== */
+.dash-banners {
+  display: grid;
+  gap: var(--space-2);
+}
+.dash-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--c-primary-100);
+  border: 1px solid transparent;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.dash-banner p {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.dash-banner-icon {
+  display: inline-flex;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--c-surface);
+  color: var(--c-navy);
+}
+.dash-banner a {
+  flex: none;
+  font-size: var(--fs-sm);
+}
+.dash-banner-accent {
+  background: var(--c-accent-100);
+}
+.dash-banner-accent .dash-banner-icon {
+  color: var(--c-accent-700);
+}
+
+/* ==========================================================================
+   D. Matches waiting for you (Combined Unified Element)
+   ========================================================================== */
+.dash-matches-card {
+  border-top: 4px solid var(--c-accent);
+}
+
+.dash-matches-card .card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--c-border-soft);
+}
+
+.dash-matches-card .card-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--c-navy);
+  line-height: 1.25;
+}
+
+.dash-matches-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 8px;
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+  border: 1px solid var(--c-copper);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  border-radius: var(--radius-full);
+}
+
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--c-navy);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all var(--transition);
+}
+
+.dash-link:hover {
+  background: var(--c-navy);
+  color: #ffffff;
+  border-color: var(--c-navy);
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(16, 45, 74, 0.15);
+}
+
+.dash-link svg {
+  flex: none;
+  transition: transform var(--transition);
+}
+
+.dash-link:hover svg {
+  transform: translateX(3px);
+}
+
+.dash-matches-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.dash-matches-content > .match-card.is-embedded + .match-card.is-embedded {
+  padding-top: var(--space-5);
+  border-top: 1px dashed var(--c-border);
+}
+
+/* ==========================================================================
+   E. Before you swap
+   The closing card. Journeys and requests are not repeated on the dashboard;
+   the statistics row and the navbar link to their own pages.
+   ========================================================================== */
+.dash-tips-card .card-title {
+  font-size: var(--fs-lg);
+}
+/* Four short rules read better side by side than as one tall column. */
+.dash-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--c-text-secondary);
+}
+.dash-tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.dash-tip-icon {
+  display: inline-flex;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+}
+
+/* ==========================================================================
+   Breakpoints
+   ========================================================================== */
+@media (min-width: 560px) {
+  /* Four statistics across as soon as the tracks are wide enough to hold a
+     two-word label plus its icon. */
+  .dash-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .dash-hero {
+    padding: var(--space-6) var(--space-8);
+  }
+  .dash-banners {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .dash-tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) var(--space-6);
+  }
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  /* The trust card has the whole row to itself at these widths; keep the
+     meter and its note at a readable measure instead of one long bar. */
+  .dash-trust .trust-badge,
+  .dash-trust-note {
+    max-width: 52ch;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Greeting and actions side by side, vertically centred. */
+  .dash-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-8);
+  }
+  .dash-hero-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* The standard summary fallback if ever rendered outside train mode */
+  .dash-summary:not(.train-convoy) {
+    grid-template-columns: minmax(280px, 1.5fr) minmax(0, 4fr);
+  }
+
+  /* Train convoy expands smoothly across desktop widths */
+  .dash-summary.train-convoy {
+    display: flex;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .train-railroad-track {
+    min-width: 0;
+    width: 100%;
+  }
+}
+

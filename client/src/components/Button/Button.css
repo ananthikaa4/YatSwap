@@ -1,0 +1,106 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition),
+    transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* sizes */
+.btn-sm {
+  padding: 0.35rem 0.85rem;
+  font-size: 0.85rem;
+}
+.btn-md {
+  padding: 0.6rem 1.25rem;
+}
+.btn-lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1.05rem;
+}
+.btn-block {
+  width: 100%;
+}
+
+/* variants */
+.btn-primary {
+  background: var(--c-navy);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--c-primary-600);
+  color: #fff;
+}
+/* Main call-to-action: MakeMyTrip-style gradient pill, uppercase */
+.btn-accent {
+  background: var(--cta);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.3);
+}
+.btn-accent:hover:not(:disabled) {
+  color: #fff;
+  filter: brightness(1.06);
+  box-shadow: 0 6px 18px rgba(139, 94, 60, 0.4);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--c-navy);
+  border-color: currentColor;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--c-primary-100);
+  color: var(--c-navy);
+}
+.btn-danger {
+  background: var(--c-danger);
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #962e26;
+  color: #fff;
+}
+.btn-subtle {
+  background: var(--c-surface);
+  color: var(--c-navy);
+  border-color: var(--c-border);
+}
+.btn-subtle:hover:not(:disabled) {
+  border-color: var(--c-navy);
+  color: var(--c-navy);
+}
+
+.btn-spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: btn-spin 0.7s linear infinite;
+}
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,62 @@
+/* ---------- read-only: two overlapping rows, the top one clipped ---------- */
+.stars-readonly {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.stars-bg {
+  color: var(--c-border);
+}
+.stars-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--c-accent);
+}
+.stars-sm {
+  font-size: 0.9rem;
+}
+.stars-md {
+  font-size: 1.2rem;
+}
+.stars-lg {
+  font-size: 2rem;
+}
+
+/* ---------- input ---------- */
+.stars-input {
+  margin-bottom: var(--space-4);
+}
+.stars-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.star {
+  cursor: pointer;
+  color: var(--c-border);
+  font-size: 2rem;
+  line-height: 1;
+  padding: 2px;
+  border-radius: 6px;
+  transition: color var(--transition), transform var(--transition);
+}
+.star:hover {
+  transform: scale(1.15);
+}
+.star.is-on {
+  color: var(--c-accent);
+}
+.star:has(input:focus-visible) {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 1px;
+}
+.stars-caption {
+  margin-left: var(--space-3);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  min-width: 8ch;
+}

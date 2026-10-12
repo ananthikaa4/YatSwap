@@ -1,0 +1,734 @@
+/* ==========================================================================
+   YatSwap React app - global styles
+   --------------------------------------------------------------------------
+   Railway palette:
+     Navy   #102D4A  primary: header, headings, primary buttons
+     Ivory  #F7F4ED  warm background, quiet surfaces
+     Copper #C68B55  accent: call-to-action highlights, "your berth"
+   Type: the same pair as the landing page - Instrument Serif for display
+     headings, Manrope for everything else.
+   Component styles live next to each component (Button.css, CoachDiagram.css ...).
+   ========================================================================== */
+
+/* ---------- Self-hosted fonts (SIL OFL, see public/fonts/LICENSE-OFL.txt).
+   The same files the landing page ships, so both halves of YatSwap read
+   identically and no request ever leaves the origin. ---------- */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-variable.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- YatSwap Railway Brand System ---- */
+  --c-navy: #102D4A;
+  /* Primary railway navy */
+  --c-navy-dark: #0A1E32;
+  /* Deeper navy for active states */
+  --c-navy-light: #184169;
+  /* Hover navy */
+  --c-ivory: #F7F4ED;
+  /* Warm ivory background */
+  --c-copper: #C68B55;
+  /* Copper accent */
+  --c-copper-dark: #A56D3B;
+  /* Darker copper for AA contrast */
+  --c-copper-light: #F4E7DA;
+  /* Light copper tint */
+  --c-cream: #F7F4ED;
+  /* Preserved alias to ivory */
+  --c-sage: #E4E0D8;
+  /* Preserved alias to warm gray border */
+  --c-brown: #C68B55;
+  /* Preserved alias to copper */
+
+  /* ---- Semantic Roles ---- */
+  --c-primary: var(--c-navy);
+  --c-primary-600: var(--c-navy-light);
+  --c-primary-100: #E6EFF8;
+  --c-accent: var(--c-copper);
+  --c-accent-600: var(--c-copper-dark);
+  --c-accent-700: #8C5627;
+  --c-accent-100: var(--c-copper-light);
+
+  --c-text: #172B3D;
+  /* Primary text */
+  --c-text-secondary: #586678;
+  /* Secondary text */
+  --c-text-muted: #778392;
+  /* Muted text */
+
+  --c-border: #E4E0D8;
+  /* Warm gray border */
+  --c-border-soft: #EDE9E1;
+  /* Soft border */
+  --c-bg: #F7F4ED;
+  /* Page background: warm ivory */
+  --c-surface: #FFFFFF;
+  /* White card background */
+  --c-surface-2: #F1ECE3;
+  /* Quiet panel surface */
+
+  --c-danger: #B42318;
+  /* Error text */
+  --c-danger-100: #FEE4E2;
+  --c-success: #28734D;
+  /* Success text */
+  --c-success-100: #E6F4EA;
+  --c-warning: #9A6416;
+  --c-warning-100: #FEF3D6;
+
+  /* Header band */
+  --band: linear-gradient(135deg, #102D4A 0%, #153A5F 60%, #1A4773 100%);
+  /* Brand action gradient */
+  --cta: linear-gradient(95deg, #C68B55 0%, #B87B45 60%, #A56D3B 100%);
+
+  /* Display face for page and section titles; Manrope for all UI text. */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari',
+    'Noto Sans Tamil', sans-serif;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Component Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  /* Inputs & Buttons: 8px */
+  --radius-md: 10px;
+  /* Tabs: 8-10px */
+  --radius: 14px;
+  /* Cards: 12-16px */
+  --radius-lg: 16px;
+  /* Card corners: 16px */
+  --radius-full: 9999px;
+
+  /* Restrained natural shadows */
+  --shadow-sm: 0 1px 3px rgba(16, 45, 74, 0.05);
+  --shadow: 0 4px 12px rgba(16, 45, 74, 0.07);
+  --shadow-lg: 0 10px 28px rgba(16, 45, 74, 0.09);
+  --shadow-card: 0 4px 20px rgba(16, 45, 74, 0.06), 0 1px 3px rgba(16, 45, 74, 0.04);
+
+  /* Type scale (1rem base, ~1.2 ratio). Used by the shell and dashboard.
+     --fs-xs is the metadata floor: 13px, never smaller. */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  /* One tracking value for the small uppercase labels used across the UI */
+  --track-label: 0.06em;
+
+  /* ---- One content grid for the whole shell ----
+     --container caps the line length on wide screens; --gutter is the
+     horizontal page padding. The navbar, main and footer all use the same
+     two values, so the logo, headings and cards share one left edge. */
+  --container: 1400px;
+  --gutter: var(--space-4);
+  --navbar-h: 64px;
+  --main-pt: var(--space-6);
+  --transition: 150ms ease;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Floating assistant: shared so the toast stack can clear the launcher */
+  --launcher-size: 56px;
+  --launcher-inset: var(--space-4);
+  --shadow-float: 0 18px 40px -12px rgba(10, 30, 50, 0.38), 0 2px 8px rgba(10, 30, 50, 0.12);
+
+  /* Layers, in one place so nothing fights for the top */
+  --z-nav: 100;
+  --z-widget: 900;
+  --z-toast: 1000;
+
+  /* ---- One UI scale knob ----
+     The app is laid out at --container: 1400px, which on a desktop monitor
+     reads too wide and too large. This shrinks the whole interface the way
+     the browser's own zoom does, so 100% browser zoom looks like 85%.
+     It is deliberately not a font-size change: the spacing scale, radii,
+     --container and the raw px in the component stylesheets are all px, so
+     only a real zoom scales the layout and the type together.
+     Set to 1 to go back to the untouched size. */
+  --ui-scale: 1;
+}
+
+/* Phones and small tablets are never "too wide" - their width already caps
+   the content - and shrinking them would only make the type harder to read,
+   so the scale starts at the desktop breakpoint. Note that media queries
+   keep evaluating against the real device width, unzoomed, so this cannot
+   feed back on itself. */
+@media (min-width: 1024px) {
+  :root {
+    --ui-scale: 0.85;
+  }
+}
+
+/* `zoom` (not transform: scale) because it is a layout-affecting scale:
+   boxes really do get smaller, so nothing needs a compensating counter-scale
+   and position: fixed still resolves against the whole screen.
+   Engines without `zoom` simply render at 1:1. */
+:root {
+  zoom: var(--ui-scale);
+
+  /* ---- Scale-aware viewport units ----
+     The one thing `zoom` does not carry: viewport units resolve against the
+     unzoomed viewport and are then scaled down with everything else, so a
+     plain 100vh covers only 85% of the screen and left the footer floating
+     on short pages. Use these wherever a length is meant to track the
+     actual viewport; they cancel the scale back out and are identical to
+     1vh/1vw/1dvh whenever --ui-scale is 1. */
+  --vh: calc(1vh / var(--ui-scale));
+  --dvh: calc(1dvh / var(--ui-scale));
+  --vw: calc(1vw / var(--ui-scale));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--c-text);
+  background: var(--c-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Like the landing page: h1/h2 are set in the display serif at its single
+   weight (400), smaller headings stay in Manrope so labels keep their
+   punch. Instrument Serif has no Devanagari or Tamil, hence the fallback
+   rule below for pages rendered in those scripts. */
+h1,
+h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--c-navy);
+}
+
+h3,
+h4 {
+  margin: 0 0 var(--space-3);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--c-navy);
+}
+
+:lang(hi) h1,
+:lang(hi) h2,
+:lang(ta) h1,
+:lang(ta) h2 {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--c-brown);
+  font-weight: 700;
+}
+
+a:hover {
+  color: var(--c-accent-600);
+}
+
+code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-brown);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- App shell: sticky footer via flex column ---------- */
+.app-shell {
+  position: relative;
+  /* vh/dvh rather than 100%: a percentage min-height does not resolve
+     through html -> body -> #root, so short pages used to leave the footer
+     floating above the fold with bare background below it. */
+  min-height: calc(100 * var(--vh));
+  min-height: calc(100 * var(--dvh));
+  display: flex;
+  flex-direction: column;
+  /* Own stacking context so the decorative backdrop (z-index -1) can sit
+     behind the shell's content without escaping behind the page colour. */
+  isolation: isolate;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--main-pt) var(--gutter) var(--space-12);
+}
+
+/* ---------- Decorative railway backdrop ----------
+   One fixed layer for the whole signed-in app: the coach photograph at a
+   very low opacity under a warm ivory veil. It is a sibling of the content,
+   never a parent, so nothing inherits its opacity; it is pointer-transparent
+   and sized independently of the layout, so it can neither intercept clicks
+   nor shift anything while the image loads. --c-bg is the fallback when the
+   file is missing. */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--c-bg);
+  overflow: hidden;
+  /* The two knobs for how present the photograph is. --backdrop-photo is the
+     image's own opacity; --backdrop-veil is how much ivory sits over it at
+     mid-page. Effective presence is roughly photo x (1 - veil), so the
+     values below land near 30%: the coach reads as a photograph rather than
+     a texture, while cards and body copy stay on their own solid surfaces. */
+  --backdrop-photo: 0.52;
+  --backdrop-veil: 0.42;
+}
+
+.app-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/railway-coach.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 50% 42%;
+  opacity: var(--backdrop-photo);
+}
+
+/* Warm ivory veil: strongest at the very top so the navbar edge stays crisp,
+   and again at the bottom so the footer band reads cleanly. The middle is
+   the thinnest part, which is where most of the photograph shows through. */
+.app-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      rgba(247, 244, 237, 0.86) 0%,
+      rgba(247, 244, 237, 0.5) 12%,
+      rgba(247, 244, 237, var(--backdrop-veil)) 50%,
+      rgba(247, 244, 237, 0.62) 100%);
+}
+
+@media (max-width: 767px) {
+
+  /* Portrait viewports crop the photo hard; favour the window and seat backs
+     over the aisle floor so the frame still reads as a coach interior. Pull
+     the photo back a little: on a narrow screen the gaps between cards are
+     thinner, so the same strength reads as busier. */
+  .app-backdrop::before {
+    background-position: 50% 30%;
+  }
+
+  .app-backdrop {
+    --backdrop-photo: 0.42;
+    --backdrop-veil: 0.5;
+  }
+}
+
+/* ---------- Page header: full-width navy band (MakeMyTrip style) ---------- */
+.page-header {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding: var(--space-6) 0;
+  color: #fff;
+  /* Paint the band edge-to-edge without breaking out of the container:
+     the border-image outset extends the background 100vw sideways and,
+     being ink overflow, never causes horizontal scrolling. */
+  border-image: var(--band) fill 0 / / 0 100vw;
+}
+
+/* The band starts right under the navbar when it is the first thing on the page */
+.app-main>.page-header:first-child {
+  margin-top: calc(-1 * var(--main-pt));
+}
+
+.page-header h1 {
+  font-size: clamp(1.65rem, calc(3.2 * var(--vw)), 2.4rem);
+  margin: 0;
+  color: #fff;
+}
+
+.page-header p {
+  margin: var(--space-1) 0 0;
+  color: var(--c-cream);
+}
+
+.page-back {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--c-cream);
+  text-decoration: none;
+}
+
+.page-back:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Buttons placed on the navy band */
+.page-header .btn-ghost {
+  color: var(--c-cream);
+  border-color: rgba(243, 228, 201, 0.7);
+}
+
+.page-header .btn-ghost:hover:not(:disabled) {
+  background: rgba(243, 228, 201, 0.12);
+}
+
+.page-header .btn-subtle {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(243, 228, 201, 0.35);
+}
+
+/* ---------- Layout helpers ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid-2,
+.grid-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.row-between {
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--c-text-muted);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+.text-danger {
+  color: var(--c-danger);
+}
+
+/* Two-column page body: main content + side panel */
+.split {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --main-pt: var(--space-8);
+    --gutter: var(--space-6);
+  }
+
+  .page-header {
+    padding: var(--space-8) 0;
+  }
+
+  /* auto-fit with a minimum of "one half of the row" caps the grid at two
+     columns, and lets a single card expand to fill the row instead of
+     sitting in one narrow track with an empty one beside it. */
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: repeat(auto-fit,
+        minmax(min(100%, max(260px, (100% - var(--space-4)) / 2)), 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+
+  /* Same idea, capped at three columns. */
+  .grid-3 {
+    grid-template-columns: repeat(auto-fit,
+        minmax(min(100%, max(260px, (100% - 2 * var(--space-4)) / 3)), 1fr));
+  }
+
+  /* Main column + secondary sidebar. Both tracks start at the same y
+     (align-items: start above) and the sidebar never drops below 320px. */
+  .split {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --gutter: var(--space-8);
+  }
+}
+
+/* ---------- Chips & pills ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--c-surface-2);
+  color: var(--c-navy);
+  border: 1px solid var(--c-border);
+  white-space: nowrap;
+}
+
+.chip-primary {
+  background: var(--c-primary-100);
+  color: var(--c-navy);
+  border-color: var(--c-sage);
+}
+
+.chip-accent {
+  background: var(--c-cream);
+  color: var(--c-accent-700);
+  border-color: transparent;
+}
+
+.chip-success {
+  background: var(--c-success-100);
+  color: #2c5c38;
+  border-color: transparent;
+}
+
+.chip-warning {
+  background: var(--c-warning-100);
+  color: #6e4710;
+  border-color: transparent;
+}
+
+.chip-danger {
+  background: var(--c-danger-100);
+  color: #8a2a22;
+  border-color: transparent;
+}
+
+/* ---------- Tabs (segmented control) ---------- */
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-5);
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--c-text-muted);
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.tab:hover {
+  color: var(--c-navy);
+  background: var(--c-surface-2);
+}
+
+.tab[aria-selected='true'] {
+  background: var(--c-navy);
+  color: var(--c-cream);
+}
+
+/* ---------- Form layout helpers ---------- */
+.form-grid {
+  display: grid;
+  gap: 0 var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-grid .span-2 {
+    grid-column: span 2;
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+fieldset {
+  border: 0;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+  padding: 0;
+}
+
+/* ---------- Notice / callout ---------- */
+.notice {
+  border-left: 4px solid var(--c-brown);
+  background: var(--c-cream);
+  color: var(--c-navy);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: 0.925rem;
+}
+
+.notice p:last-child {
+  margin: 0;
+}
+
+.notice-info {
+  border-left-color: var(--c-navy);
+  background: var(--c-primary-100);
+}
+
+/* ---------- Toast stack position ----------
+   Sits above the floating assistant launcher so the two never overlap. */
+.toast-stack {
+  position: fixed;
+  z-index: var(--z-toast);
+  right: var(--space-4);
+  bottom: calc(var(--launcher-inset) + var(--launcher-size) + var(--space-3));
+  left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .toast-stack {
+    left: auto;
+    width: 380px;
+  }
+}
+
+/* Skip link becomes visible when focused with the keyboard */
+.skip-link:focus {
+  position: fixed !important;
+  top: var(--space-2);
+  left: var(--space-2);
+  width: auto;
+  height: auto;
+  clip: auto;
+  z-index: 200;
+  padding: var(--space-2) var(--space-4);
+  background: var(--c-brown);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}

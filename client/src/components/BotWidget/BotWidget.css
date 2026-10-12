@@ -1,0 +1,472 @@
+/* ==========================================================================
+   BotWidget - floating YatriBot assistant (launcher + greeting + panel).
+   Sits below toasts (--z-toast) and above page content.
+   ========================================================================== */
+.botw {
+  position: fixed;
+  right: var(--launcher-inset);
+  bottom: var(--launcher-inset);
+  z-index: var(--z-widget);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none; /* only the controls below catch clicks */
+}
+.botw > * {
+  pointer-events: auto;
+}
+
+/* ---------- Launcher ---------- */
+.botw-launcher {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--launcher-size);
+  height: var(--launcher-size);
+  border: 0;
+  border-radius: 50%;
+  background: var(--band);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+/* Thin copper ring ties the launcher to the brand */
+.botw-launcher::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid var(--c-copper);
+  opacity: 0.55;
+}
+.botw-launcher:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+.botw-launcher:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- Greeting bubble ---------- */
+.botw-greeting {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  max-width: min(17rem, calc(100 * var(--vw) - 2 * var(--launcher-inset)));
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xs) var(--radius-lg);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  box-shadow: var(--shadow-float);
+  animation: botw-pop 240ms var(--ease-out) both;
+}
+@keyframes botw-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+.botw-greeting-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--c-text);
+  cursor: pointer;
+}
+.botw-greeting-title {
+  font-weight: 800;
+  color: var(--c-navy);
+  font-size: var(--fs-sm);
+}
+.botw-greeting-sub {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+.botw-greeting-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+.botw-greeting-close:hover {
+  background: var(--c-surface-2);
+  color: var(--c-text);
+}
+
+/* ---------- Panel ---------- */
+.botw-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(23.5rem, calc(100 * var(--vw) - 2 * var(--launcher-inset)));
+  max-height: min(34rem, calc(100 * var(--vh) - var(--launcher-size) - 5rem));
+  border-radius: var(--radius-lg);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  animation: botw-pop 200ms var(--ease-out) both;
+}
+
+.botw-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  background: var(--band);
+  color: #fff;
+}
+.botw-head-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.botw-head-text {
+  flex: 1;
+  min-width: 0;
+}
+.botw-head-text h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.2rem;
+  letter-spacing: 0;
+}
+.botw-head-text p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.8);
+}
+.botw-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #5fd08a;
+  box-shadow: 0 0 0 3px rgba(95, 208, 138, 0.22);
+}
+.botw-head-btn {
+  flex: none;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.botw-head-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+.botw-head-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.botw-head-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+.botw-head-icon:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Conversation ---------- */
+.botw-list {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow-y: auto;
+  background: var(--c-surface-2);
+  overscroll-behavior: contain;
+}
+.botw-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+.botw-user {
+  flex-direction: row-reverse;
+}
+.botw-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--c-navy);
+  color: #fff;
+}
+.botw-bubble {
+  max-width: 82%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-sm);
+}
+.botw-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.botw-bubble p + p {
+  margin-top: var(--space-1);
+}
+.botw-bubble-title {
+  font-weight: 800;
+  color: var(--c-navy);
+}
+.botw-assistant .botw-bubble {
+  border-bottom-left-radius: var(--radius-xs);
+}
+.botw-user .botw-bubble {
+  background: var(--c-navy);
+  border-color: var(--c-navy);
+  color: #fff;
+  border-bottom-right-radius: var(--radius-xs);
+}
+
+/* Typing indicator */
+.botw-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: var(--space-3);
+}
+.botw-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-text-muted);
+  animation: botw-bounce 1.2s infinite ease-in-out;
+}
+.botw-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.botw-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes botw-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Suggested swap request drafted by the bot */
+.botw-suggestion {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--c-accent);
+  background: var(--c-accent-100);
+}
+.botw-suggestion-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800;
+  color: var(--c-accent-700);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+}
+.botw-suggestion-line {
+  font-size: var(--fs-xs);
+}
+.botw-suggestion .btn {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Error + retry ---------- */
+.botw-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--c-danger-100);
+  color: #8a2a22;
+  font-size: var(--fs-sm);
+}
+.botw-error p {
+  flex: 1;
+  margin: 0;
+}
+.botw-error button {
+  flex: none;
+  padding: 4px 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+.botw-error button:hover:not(:disabled) {
+  background: rgba(180, 35, 24, 0.1);
+}
+
+/* ---------- Suggested questions ---------- */
+.botw-chips {
+  padding: var(--space-3) var(--space-4) 0;
+}
+.botw-chips-label {
+  margin: 0 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--c-text-muted);
+}
+.botw-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.botw-chips-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-full);
+  background: var(--c-surface);
+  color: var(--c-navy);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+.botw-chips-row button svg {
+  color: var(--c-brown);
+}
+.botw-chips-row button:hover:not(:disabled) {
+  border-color: var(--c-accent);
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+}
+.botw-chips-row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Composer ---------- */
+.botw-form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+.botw-form textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  max-height: 7rem;
+  padding: 10px var(--space-3);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  resize: none;
+}
+.botw-form textarea:focus {
+  outline: none;
+  border-color: var(--c-navy);
+  box-shadow: 0 0 0 3px rgba(16, 45, 74, 0.14);
+}
+.botw-send {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cta);
+  color: #fff;
+  cursor: pointer;
+  transition: filter var(--transition), opacity var(--transition);
+}
+.botw-send:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.botw-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.botw-hint {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+/* ---------- Small screens: panel fills the width, not the whole screen ---------- */
+@media (max-width: 480px) {
+  .botw {
+    left: var(--launcher-inset);
+  }
+  .botw-panel {
+    width: 100%;
+    max-height: min(32rem, calc(100 * var(--vh) - var(--launcher-size) - 4rem));
+  }
+  .botw-bubble {
+    max-width: 85%;
+  }
+}
+
+/* Short viewports (landscape phones): keep the panel inside the screen */
+@media (max-height: 520px) {
+  .botw-panel {
+    max-height: calc(100 * var(--vh) - var(--launcher-size) - 2.5rem);
+  }
+}

@@ -1,0 +1,45 @@
+/* White card floating on the cream page (MakeMyTrip style: soft shadow, no hard border) */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+/* 19px: the top of the 18-20px card-heading band. Instrument Serif has a
+   small x-height, so it needs the upper end to match the presence of the
+   sans text around it. */
+.card-title {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  margin: 0;
+}
+.card-subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--c-text-secondary);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: var(--space-6);
+  }
+}

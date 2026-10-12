@@ -1,0 +1,92 @@
+.bubble-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+.bubble {
+  max-width: min(78%, 520px);
+  padding: var(--space-2) var(--space-3);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+.bubble-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.bubble-author {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--c-accent-600);
+  margin-bottom: 2px;
+}
+.bubble-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  opacity: 0.75;
+  text-align: right;
+}
+
+/* mine: right side */
+.bubble-mine {
+  justify-content: flex-end;
+}
+.bubble-mine .bubble {
+  background: var(--c-primary);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+
+/* theirs: left side */
+.bubble-theirs .bubble {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-bottom-left-radius: 4px;
+}
+
+/* system notice: centred pill */
+.bubble-system {
+  justify-content: center;
+}
+.bubble-system .bubble {
+  max-width: 90%;
+  margin: 0;
+  background: var(--c-accent-100);
+  border: 1px dashed var(--c-accent);
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  text-align: center;
+  box-shadow: none;
+}
+
+.bubble-translation {
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--c-border);
+  font-style: italic;
+}
+.bubble-error {
+  margin: var(--space-1) 0 0;
+  font-size: 0.75rem;
+  color: var(--c-danger);
+}
+.bubble-translate {
+  border: 0;
+  padding: 0;
+  margin-right: var(--space-2);
+  background: none;
+  color: var(--c-primary);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bubble-translate:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

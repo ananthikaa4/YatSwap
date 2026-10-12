@@ -1,0 +1,245 @@
+/* ==========================================================================
+   BerthCard - digital railway itinerary stub.
+   Navy header strip, station route with a dashed track, then the seat grid
+   on a tinted panel separated by a perforation line.
+   ========================================================================== */
+.berth-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+}
+.berth-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--c-border);
+  box-shadow: var(--shadow-lg);
+}
+.berth-card.is-past {
+  opacity: 0.72;
+}
+.berth-card.is-past:hover {
+  transform: none;
+}
+
+/* ---------- Header strip ---------- */
+.berth-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--band);
+  color: #fff;
+}
+.berth-card-train {
+  margin-top: 2px;
+}
+.berth-card-train {
+  display: inline-flex;
+  flex: none;
+  color: var(--c-copper-light);
+}
+/* Train number and name both stay readable: the name wraps to a second line
+   rather than being cut off with an ellipsis. The face is pinned to the sans
+   because the card is rendered at heading level 2 on the Journeys page and 3
+   on the dashboard, and must look identical in both. */
+.berth-card-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+}
+.berth-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+/* Whole card is clickable via a stretched link, but text stays selectable */
+.berth-card-title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.berth-card-title a:focus-visible {
+  outline: none;
+}
+.berth-card:has(.berth-card-title a:focus-visible) {
+  outline: 3px solid var(--c-brown);
+  outline-offset: 2px;
+}
+.berth-card-top .chip {
+  flex: none;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+.berth-card-top .chip-warning {
+  background: var(--c-warning-100);
+  border-color: transparent;
+  color: #6e4710;
+}
+
+/* ---------- Route ---------- */
+.berth-card-route {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-2);
+}
+.berth-card-stn {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.berth-card-stn.to {
+  text-align: right;
+  align-items: flex-end;
+}
+.stn-code {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--c-navy);
+}
+.stn-name {
+  max-width: 14ch;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Dashed track with a small train glyph riding it */
+.route-line {
+  position: relative;
+  flex: 1;
+  min-width: 28px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--c-copper);
+}
+.route-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed var(--c-copper-light);
+}
+.route-line svg {
+  position: relative;
+  background: var(--c-surface);
+  padding: 0 3px;
+}
+
+/* margin-bottom:auto absorbs the spare height in a flex column, so the seat
+   grid and status chips sit on the bottom edge of every card in a row -
+   cards of different content length still line up. */
+.berth-card-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 auto;
+  padding: 0 var(--space-4) var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-text-secondary);
+}
+.berth-card-time {
+  display: inline-flex;
+  padding: 1px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--c-primary-100);
+  color: var(--c-navy);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.02em;
+}
+.berth-card-date .muted {
+  font-weight: 600;
+}
+
+/* ---------- Seat grid, below a perforation ---------- */
+.berth-card-seat {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--c-surface-2);
+  border-top: 1px dashed var(--c-border);
+}
+/* Ticket notches on the perforation line */
+.berth-card-seat::before,
+.berth-card-seat::after {
+  content: '';
+  position: absolute;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c-bg);
+}
+.berth-card-seat::before {
+  left: -6px;
+}
+.berth-card-seat::after {
+  right: -6px;
+}
+.berth-card-seat dt {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  color: var(--c-text-muted);
+}
+.berth-card-seat dd {
+  margin: 2px 0 0;
+  font-weight: 800;
+  font-size: var(--fs-lg);
+  color: var(--c-navy);
+  line-height: 1.2;
+}
+/* Scoped to the card on purpose. `.berth-type` is also the class the coach
+   diagram puts on its tiny type code inside each berth cell, and an unscoped
+   chip here used to leak into it - boxing and enlarging every SU/LB/UB in the
+   diagram until the cells could not hold them. */
+.berth-card .berth-type {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: var(--radius-xs);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  font-size: var(--fs-md);
+}
+.berth-card .berth-type.is-lower {
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+  border-color: transparent;
+}
+
+.berth-card-chips {
+  padding: 0 var(--space-4) var(--space-3);
+}
+.berth-card-actions {
+  position: relative; /* sits above the stretched link */
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--c-border-soft);
+  background: var(--c-surface);
+}

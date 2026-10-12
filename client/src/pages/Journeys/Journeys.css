@@ -1,0 +1,121 @@
+/* ---------- Add journey ---------- */
+.journey-new-layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .journey-new-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  }
+}
+
+/* PNR input + button side by side on wider screens */
+.pnr-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pnr-row .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+@media (min-width: 640px) {
+  .pnr-row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+  .pnr-row .btn {
+    margin-top: 1.7rem; /* line up with the input, below its label */
+  }
+}
+
+.passenger-list {
+  display: grid;
+  gap: var(--space-2);
+}
+.passenger {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+.passenger:hover {
+  border-color: var(--c-text-muted);
+}
+.passenger:has(input:checked) {
+  border-color: var(--c-primary);
+  background: var(--c-primary-100);
+}
+.passenger.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.passenger input {
+  grid-row: span 2;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--c-primary);
+}
+.passenger-name {
+  font-weight: 700;
+}
+.passenger-seat {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: var(--c-text-muted);
+}
+.passenger .chip {
+  grid-row: 1;
+  grid-column: 3;
+}
+.passenger .chip + .chip {
+  grid-row: 2;
+}
+
+/* ---------- Journey detail ---------- */
+.detail-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+}
+.detail-facts div {
+  background: var(--c-surface-2);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+.detail-facts dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-text-muted);
+}
+.detail-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+.ticket-image {
+  margin: var(--space-3) 0 0;
+}
+.ticket-image img {
+  max-height: 220px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--c-border);
+}
+.ticket-image figcaption {
+  font-size: 0.8rem;
+  color: var(--c-text-muted);
+  margin-top: var(--space-1);
+}
+.request-mini {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
